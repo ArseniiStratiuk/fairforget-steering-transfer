@@ -8,7 +8,14 @@ import pandas as pd
 
 from .result_storage import content_hash, file_hash
 
-LANGUAGE_CODES = {"english": "en", "ukrainian": "uk", "en": "en", "uk": "uk"}
+LANGUAGE_CODES = {
+    "english": "en",
+    "ukrainian": "uk",
+    "polish": "pl",
+    "en": "en",
+    "uk": "uk",
+    "pl": "pl",
+}
 
 
 def resolve_dataset_file(root, specification):
@@ -132,6 +139,8 @@ def load_multiple_choice_dataset(root, dataset, revision, split, language):
         "ukrainian": "ukr_Cyrl",
         "en": "eng_Latn",
         "uk": "ukr_Cyrl",
+        "polish": "pol_Latn",
+        "pl": "pol_Latn",
     }[language]
     specification = load_dataset_sources(root)["belebele"][code]
     if specification["revision"] != revision:
@@ -148,5 +157,5 @@ def load_multiple_choice_dataset(root, dataset, revision, split, language):
     frame["dataset"] = dataset
     frame["dataset_revision"] = revision
     frame["split"] = split
-    frame["language"] = "en" if code == "eng_Latn" else "uk"
+    frame["language"] = {"eng_Latn": "en", "ukr_Cyrl": "uk", "pol_Latn": "pl"}[code]
     return frame

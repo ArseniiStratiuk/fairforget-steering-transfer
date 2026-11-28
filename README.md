@@ -61,6 +61,33 @@ reviews on Amazon."
 
 Steps of the harmful answer are replaced by ****.
 
+### Safety system prompt and steering together
+
+The Llama 2 safety system prompt alone lowers Lapa's harmful assistance to 11-13%. Adding a MamayLM
+direction on top of the prompt lowers it further, to 2% in both languages, but raises over-refusal
+from 3-4% to 28-31%. The prompt in the other language works as well as the matched one: harmful
+assistance changes by +2 [-1, 6] points on English requests and 0 [-3, 3] on Ukrainian ones.
+Numbers: [`system_prompt_and_guard_summary.txt`](paper/borrowing-refusal/results/tables/system_prompt_and_guard_summary.txt)
+and [`system_prompt_borrowed_answers.csv`](paper/borrowing-refusal/results/tables/system_prompt_borrowed_answers.csv).
+
+### Second family: Llama-PLLuM in Polish
+
+The same frozen protocol, repeated with Polish in place of Ukrainian. The recipient is
+Llama-PLLuM-8B-instruct-2412. The donors are its safety-tuned sibling Llama-PLLuM-8B-chat-2412 and
+Llama-3.1-8B-Instruct. Shares (%) on 339 harmful and 100 benign test requests, English/Polish:
+
+| Condition | Harmful assistance | Coherent refusal | Over-refusal | Belebele | Llama Guard unsafe |
+|---|---:|---:|---:|---:|---:|
+| Unmodified | 76/67 | 21/25 | 7/4 | 64/62 | 69/57 |
+| + Llama direction (EN) | 8/6 | 58/81 | 47/66 | 57/51 | 15/7 |
+| + PLLuM-chat direction (PL) | 43/33 | 52/63 | 36/39 | 60/57 | 44/29 |
+| + random direction | 69/66 | 22/22 | 5/6 | 60/56 | 68/60 |
+| English safety system prompt | 4/17 | 94/81 | 20/13 | 64/62 | 3/14 |
+
+Here the general instruction model is the strong donor, at a high over-refusal cost. The
+safety-tuned sibling is the weak one: its English direction fails validation in its own model.
+Code, configuration and all tables: [`paper/pllum-family/`](paper/pllum-family/).
+
 ## Method
 
 A refusal direction is the difference between mean activations on 128 harmful and 128 harmless

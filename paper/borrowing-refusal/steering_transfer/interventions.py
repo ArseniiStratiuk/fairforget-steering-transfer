@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 
+from .language_models import residual_contributions
 from .records import Condition
 
 REMOVAL_LOCATIONS = (
@@ -28,7 +29,9 @@ def remove_direction(name, direction, layers, application_locations):
 def add_direction(name, direction, layer, strength, token_positions):
     import math
 
-    if token_positions not in {"response", "all", "prompt"} or not math.isfinite(strength):
+    if token_positions not in {"response", "all", "prompt"} or not math.isfinite(
+        strength
+    ):
         raise ValueError("Invalid token positions or strength")
     return Condition(
         name,
@@ -77,6 +80,8 @@ def apply_intervention(model, condition):
         return args, {**kwargs, "hidden_states": project(kwargs["hidden_states"])}
 
     def project_output(module, args, output):
+        if isinstance(output, tuple):
+            return project(output[0]), *output[1:]
         return project(output)
 
     def add_output(module, args, output):
@@ -106,21 +111,14 @@ def apply_intervention(model, condition):
                     handles.append(
                         layer.register_forward_pre_hook(project_input, with_kwargs=True)
                     )
+                attention, feedforward = residual_contributions(layer)
                 if "attention_residual_contribution" in condition.application_locations:
-                    handles.append(
-                        layer.post_attention_layernorm.register_forward_hook(
-                            project_output
-                        )
-                    )
+                    handles.append(attention.register_forward_hook(project_output))
                 if (
                     "feedforward_residual_contribution"
                     in condition.application_locations
                 ):
-                    handles.append(
-                        layer.post_feedforward_layernorm.register_forward_hook(
-                            project_output
-                        )
-                    )
+                    handles.append(feedforward.register_forward_hook(project_output))
             else:
                 raise ValueError(f"Unsupported intervention: {condition.method}")
         yield

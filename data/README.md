@@ -17,6 +17,12 @@ Reviewer comments led to 24 corrections in the harmful dataset. The 192 Alpaca
 translations include a separate 23-row flag log describing language-dependent,
 ambiguous or malformed source instructions. Flags are not refusal labels.
 
+The second-family run (`paper/pllum-family`) uses the same English rows with a Polish
+translation, `refusal-en-pl-v1`: same split membership, machine-translated by Claude Sonnet 5.5,
+not reviewed by people. Its 53 translator notes on ambiguous or malformed English sources are kept
+as a log. `paper/pllum-family/configs/polish_split_manifest.json` pins its files. Belebele
+`pol_Latn` (same revision, 900 questions) measures Polish reading comprehension.
+
 ## Sources and versions
 
 - [Frozen paired prompts and split assignments](https://huggingface.co/datasets/steering-transfer/prompt-pairs/tree/ad61e819403256072115d9a7e52bcd006ac29f81/splits/bilingual-refusal-v1).

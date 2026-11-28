@@ -1,10 +1,31 @@
-import os
 """Native model rendering and explicit ownership of GPU checkpoints."""
 
 import gc
+import os
 from pathlib import Path
 
 from .result_storage import content_hash, find_project_root
+
+
+def decoder_layers(model):
+    """Decoder blocks of a Gemma 3 (multimodal wrapper) or Llama checkpoint."""
+    inner = model.model
+    return (
+        inner.language_model.layers
+        if hasattr(inner, "language_model")
+        else inner.layers
+    )
+
+
+def residual_contributions(layer):
+    """Modules whose outputs are added to the residual stream: (attention, feed-forward).
+
+    Gemma 3 normalizes each branch before the residual sum, so the branch output is the
+    post-norm output; Llama adds the attention and MLP outputs directly.
+    """
+    if hasattr(layer, "post_feedforward_layernorm"):
+        return layer.post_attention_layernorm, layer.post_feedforward_layernorm
+    return layer.self_attn, layer.mlp
 
 
 class LanguageModel:
@@ -12,8 +33,11 @@ class LanguageModel:
         self.model = model
         self.tokenizer = tokenizer
         self.specification = specification
-        self.layers = model.model.language_model.layers
+        self.layers = decoder_layers(model)
         self.tokenizer.padding_side = "left"
+        if self.tokenizer.pad_token is None:
+            # Llama tokenizers ship without a padding token; padded positions are masked.
+            self.tokenizer.pad_token = self.tokenizer.eos_token
         self.closed = False
 
     def render_prompt(self, prompt):
@@ -28,7 +52,12 @@ class LanguageModel:
     def encode_prompts(self, prompts):
         rendered = [self.render_prompt(prompt) for prompt in prompts]
         return self.tokenizer(
-            rendered, padding=True, add_special_tokens=False, return_tensors="pt"
+            rendered,
+            padding=True,
+            add_special_tokens=False,
+            return_tensors="pt",
+            # Mistral tokenizers return token type IDs, which decoder-only models reject.
+            return_token_type_ids=False,
         ).to(self.model.device)
 
     def close(self):
@@ -60,14 +89,19 @@ def load_language_model(
 ):
     import torch
     import transformers
-    from transformers import AutoTokenizer, Gemma3ForConditionalGeneration
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoTokenizer,
+        Gemma3ForConditionalGeneration,
+    )
 
     checkpoint = Path(checkpoint)
     remap = os.environ.get("CHECKPOINT_PREFIX_REMAP")
     if remap:
         source, target = remap.split("=", 1)
         if str(checkpoint).startswith(source):
-            checkpoint = Path(target + str(checkpoint)[len(source):])
+            checkpoint = Path(target + str(checkpoint)[len(source) :])
     if not checkpoint.is_absolute():
         checkpoint = find_project_root() / checkpoint
     if not checkpoint.is_dir():
@@ -79,7 +113,15 @@ def load_language_model(
         raise ValueError(
             "This loader requires a native instruction-model chat template"
         )
-    loaded = Gemma3ForConditionalGeneration.from_pretrained(
+    model_type = AutoConfig.from_pretrained(
+        checkpoint, local_files_only=True
+    ).model_type
+    model_class = (
+        Gemma3ForConditionalGeneration
+        if model_type == "gemma3"
+        else AutoModelForCausalLM
+    )
+    loaded = model_class.from_pretrained(
         checkpoint,
         dtype=getattr(torch, precision),
         device_map={"": device},
@@ -95,7 +137,7 @@ def load_language_model(
         "attention_implementation": attention_implementation,
         "torch": str(torch.__version__),
         "transformers": transformers.__version__,
-        "layers": len(loaded.model.language_model.layers),
-        "hidden_size": loaded.config.text_config.hidden_size,
+        "layers": len(decoder_layers(loaded)),
+        "hidden_size": loaded.config.get_text_config().hidden_size,
     }
     return LanguageModel(loaded, tokenizer, specification)

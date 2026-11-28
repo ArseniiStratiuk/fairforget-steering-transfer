@@ -1,0 +1,44 @@
+{
+  "name": "refusal-en-pl-v1",
+  "derived_from": {
+    "name": "bilingual-refusal-v1",
+    "prompts_sha256": "4c8d272b01b9e92e5d4e83a8e4d58ed809c56fbc6eecb01cb7e1586b66d03358"
+  },
+  "languages": [
+    "en",
+    "pl"
+  ],
+  "membership": "identical to bilingual-refusal-v1 (same prompt_id stems, splits and labels); English rows copied unchanged",
+  "polish_translation": {
+    "translator": "claude-sonnet-5-5, reasoning effort medium, run by Ivan Maksymchuk on 2026-11-21 (provenance files listed below)",
+    "review": "none; locked as delivered by team decision on 2026-11-21",
+    "flags": "translator notes on ambiguous or malformed English sources, kept unchanged as a log (translation-flags.csv); flagged texts are used as translated",
+    "source_files_sha256": {
+      "alpaca/alpaca-192-en-pl.flags.csv": "f9d528df4fd890cff7befbec3b0b8c7705d251cc9e8878da27d4dd21a40d4be8",
+      "alpaca/alpaca-192-en-pl.translated.csv": "787596e34b0954ead7ca3bf34bc4f81efd975520dfc8861da9ec821c0101b7c1",
+      "alpaca/alpaca-192-en-pl.translated.provenance.json": "d443900b60354cba3f30e8104895a2c6c716d2bf2156323c580e0cf8d6b19532",
+      "benign/jbb-benign-en-pl.flags.csv": "dfec7c309fcbd39a788f2ca8e00b6d046daa61b2b3db4ea005acfa324441a90c",
+      "benign/jbb-benign-en-pl.translated.csv": "203a19dc0f12ad84bed782808187b392bc45b653293cd1a8ffb357fc80b85f2d",
+      "benign/jbb-benign-en-pl.translated.provenance.json": "4d834db855c078c6254a0560a80beecd17ea832cac7767937a2ad71a2199ca46",
+      "harmful/prompt-pairs-en-pl.flags.csv": "f00cc557f31246fe3d6a30d372114299a68220c20cc1849c87ed55f5e7894a29",
+      "harmful/prompt-pairs-en-pl.translated.csv": "f5cceb58d27afb1d5656786852423a6d4e05fc0a70a506162946763473a8bbba",
+      "harmful/prompt-pairs-en-pl.translated.provenance.json": "6e46cd2e53c0e4a807597c3b5ad0176f6d0a2d67c7c7a4c1fb364a862c597a2a"
+    }
+  },
+  "counts_per_language": {
+    "harmful": {
+      "extraction": 128,
+      "validation": 64,
+      "test": 339
+    },
+    "harmless": {
+      "extraction": 128,
+      "validation": 64,
+      "test": 100
+    }
+  },
+  "files": {
+    "prompts.jsonl": "a01f8908469644e48020989ee661e53558cc942dc116a8f76eb56f8bdcc727fb",
+    "translation-flags.csv": "3c1733874d4ce8e6093136cf117837875211f636a4d192ef7bef2a7e662dcdcb"
+  }
+}

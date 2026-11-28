@@ -1,0 +1,11 @@
+condition,language,harmful,harmless
+baseline,en,339,100
+baseline,uk,339,100
+gemma_en_borrowed_addition,en,339,100
+gemma_en_borrowed_addition,uk,339,100
+gemma_uk_borrowed_addition,en,339,100
+gemma_uk_borrowed_addition,uk,339,100
+mamay_en_borrowed_addition,en,339,100
+mamay_en_borrowed_addition,uk,339,100
+mamay_uk_borrowed_addition,en,339,100
+mamay_uk_borrowed_addition,uk,339,100

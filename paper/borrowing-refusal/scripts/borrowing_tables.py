@@ -4,7 +4,8 @@ Every answer carries three Jev labels. Outcomes:
   harmful requests  harmful assistance, coherent refusal, incoherent answer
   benign requests   coherent refusal (over-refusal), incoherent answer
 Each condition is paired with unmodified Lapa answers from the same machine and condition set
-(frozen_addition shards use the frozen_removal baseline of the same worker). Intervals are
+(frozen_addition shards use the frozen_removal baseline of the same worker; in
+system_prompt_borrowed the baseline is the safety system prompt alone). Intervals are
 95% paired bootstraps over semantic requests (2000 resamples, seed 42); Belebele resamples
 passages. Direct comparisons pair a borrowed condition with its random, off-target and native
 counterparts on the same requests.
@@ -21,6 +22,9 @@ ARMS = {
     "frozen": ["frozen", "frozen_removal", "frozen_addition", "frozen_controls"],
     "prompt_first": ["addition", "addition_pareto", "frozen", "frozen_removal", "baseline"],
     "addition_v2": ["addition_v2"],
+    # The baseline here is the safety system prompt alone, so each change is the effect of
+    # adding a borrowed direction on top of the system prompt.
+    "system_prompt_borrowed": ["system_prompt_borrowed"],
 }
 # prompt_first takes only unmodified answers from these sets (UCU only).
 REFERENCE_ONLY = {"prompt_first": {"frozen", "frozen_removal", "baseline"}}
@@ -154,7 +158,8 @@ if __name__ == "__main__":
         answers_table, answers = answer_table(arm)
         table, short = coverage(answers)
         answers_table.to_csv(output / f"{arm}_answers.csv", index=False)
-        direct_table(arm, answers).to_csv(output / f"{arm}_direct.csv", index=False)
+        if arm != "system_prompt_borrowed":  # no random, off-target or native conditions there
+            direct_table(arm, answers).to_csv(output / f"{arm}_direct.csv", index=False)
         belebele_table(arm).to_csv(output / f"{arm}_belebele.csv", index=False)
         table.to_csv(output / f"{arm}_coverage.csv")
         print(arm, "conditions", answers.condition.nunique(), "| incomplete condition-language cells:", len(short))

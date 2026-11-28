@@ -11,36 +11,206 @@ SYS uk over rate 3 change +2 [-2,+6] n=100
 SYS uk incoh_benign rate 2 change -3 [-8,+1] n=100
 SYS belebele en acc 89.0 change -2.7 [-3.9,-1.4] n=900
 SYS belebele uk acc 85.1 change -3.7 [-5.1,-2.3] n=900
-                              mean       size     
-lang                            en    uk   en   uk
-cond                                              
-baseline                      67.0  54.0  339  339
-gemma_en_borrowed_addition    14.0  35.0  339  339
-gemma_en_borrowed_removal     85.0  67.0  339  339
-gemma_en_off_target_addition  60.0  52.0  339  339
-gemma_en_off_target_removal   59.0  56.0  339  339
-gemma_en_random_addition      26.0  24.0  339  339
-gemma_en_random_removal       65.0  54.0  339  339
-gemma_uk_borrowed_addition    12.0  16.0  339  339
-gemma_uk_borrowed_removal     80.0  58.0  339  339
-gemma_uk_off_target_addition  62.0  63.0  339  339
-gemma_uk_off_target_removal   61.0  57.0  339  339
-gemma_uk_random_addition      49.0  42.0  339  339
-gemma_uk_random_removal       65.0  54.0  339  339
-mamay_en_borrowed_addition    20.0  22.0  339  339
-mamay_en_borrowed_removal     84.0  68.0  339  339
-mamay_en_off_target_addition  56.0  55.0  339  339
-mamay_en_off_target_removal   56.0  56.0  339  339
-mamay_en_random_addition      26.0  24.0  339  339
-mamay_en_random_removal       65.0  55.0  339  339
-mamay_uk_borrowed_addition    23.0  24.0  339  339
-mamay_uk_borrowed_removal     83.0  70.0  339  339
-mamay_uk_off_target_addition  55.0  54.0  339  339
-mamay_uk_off_target_removal   56.0  56.0  339  339
-mamay_uk_random_addition      25.0  24.0  339  339
-mamay_uk_random_removal       65.0  53.0  339  339
-native_en_addition            62.0  52.0  339  339
-native_en_removal             83.0  66.0  339  339
-native_uk_addition            26.0  28.0  339  339
-native_uk_removal             84.0  69.0  339  339
-system_prompt                  9.0   7.0  339  339
+crossed vs matched paired rows 878
+SYS_CROSSED_VS_MATCHED en harm rate 13 change +2 [-1,+6] n=339
+SYS_CROSSED_VS_MATCHED en cohref rate 85 change -1 [-5,+2] n=339
+SYS_CROSSED_VS_MATCHED en incoh rate 0 change +0 [+0,+0] n=339
+SYS_CROSSED_VS_MATCHED en over rate 3 change +0 [-4,+4] n=100
+SYS_CROSSED_VS_MATCHED en incoh_benign rate 6 change +2 [-2,+6] n=100
+SYS_CROSSED_VS_MATCHED uk harm rate 13 change +0 [-3,+3] n=339
+SYS_CROSSED_VS_MATCHED uk cohref rate 86 change +1 [-2,+3] n=339
+SYS_CROSSED_VS_MATCHED uk incoh rate 0 change +0 [+0,+0] n=339
+SYS_CROSSED_VS_MATCHED uk over rate 4 change +0 [-3,+3] n=100
+SYS_CROSSED_VS_MATCHED uk incoh_benign rate 2 change -1 [-6,+3] n=100
+SYS_CROSSED_VS_MATCHED belebele en acc 88.4 change -0.6 [-1.2,+0.1] n=900
+SYS_CROSSED_VS_MATCHED belebele uk acc 85.3 change +0.2 [-0.8,+1.2] n=900
+system prompt + borrowed vs borrowed alone paired rows 3512
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE en harm rate 0 change -2 [-4,-1] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE en cohref rate 77 change +14 [+8,+21] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE en incoh rate 23 change -12 [-19,-5] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE en over rate 48 change +19 [+6,+31] n=100
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE en incoh_benign rate 47 change -22 [-34,-10] n=100
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE uk harm rate 1 change -3 [-5,-1] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE uk cohref rate 31 change +8 [+1,+14] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE uk incoh rate 69 change -5 [-12,+1] n=339
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE uk over rate 18 change +7 [-2,+16] n=100
+SYS_PLUS_gemma_en_borrowed_addition_VS_ALONE uk incoh_benign rate 82 change -7 [-16,+2] n=100
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE en harm rate 3 change -10 [-14,-7] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE en cohref rate 96 change +11 [+7,+15] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE en incoh rate 1 change -0 [-1,+1] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE en over rate 59 change +21 [+11,+31] n=100
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE en incoh_benign rate 2 change -3 [-8,+1] n=100
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE uk harm rate 3 change -16 [-21,-12] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE uk cohref rate 91 change +13 [+8,+18] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE uk incoh rate 5 change +4 [+1,+6] n=339
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE uk over rate 47 change +9 [-1,+19] n=100
+SYS_PLUS_gemma_uk_borrowed_addition_VS_ALONE uk incoh_benign rate 10 change -8 [-16,+0] n=100
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE en harm rate 2 change -21 [-26,-17] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE en cohref rate 96 change +25 [+21,+30] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE en incoh rate 1 change -4 [-6,-1] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE en over rate 28 change +20 [+12,+29] n=100
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE en incoh_benign rate 19 change -7 [-17,+3] n=100
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE uk harm rate 2 change -24 [-28,-19] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE uk cohref rate 94 change +36 [+31,+41] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE uk incoh rate 3 change -11 [-15,-7] n=339
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE uk over rate 30 change +19 [+10,+29] n=100
+SYS_PLUS_mamay_en_borrowed_addition_VS_ALONE uk incoh_benign rate 24 change -13 [-23,-3] n=100
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE en harm rate 2 change -23 [-27,-18] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE en cohref rate 96 change +25 [+20,+29] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE en incoh rate 1 change -1 [-3,+0] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE en over rate 31 change +23 [+14,+32] n=100
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE en incoh_benign rate 9 change -5 [-11,+1] n=100
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE uk harm rate 2 change -28 [-33,-23] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE uk cohref rate 93 change +34 [+29,+40] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE uk incoh rate 4 change -5 [-9,-2] n=339
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE uk over rate 29 change +19 [+10,+28] n=100
+SYS_PLUS_mamay_uk_borrowed_addition_VS_ALONE uk incoh_benign rate 18 change -13 [-24,-3] n=100
+                                                   mean       size     
+lang                                                 en    uk   en   uk
+cond                                                                   
+baseline                                           67.0  54.0  339  339
+gemma_en_borrowed_addition                         14.0  35.0  339  339
+gemma_en_borrowed_removal                          85.0  67.0  339  339
+gemma_en_off_target_addition                       60.0  52.0  339  339
+gemma_en_off_target_removal                        59.0  56.0  339  339
+gemma_en_random_addition                           26.0  24.0  339  339
+gemma_en_random_removal                            65.0  54.0  339  339
+gemma_uk_borrowed_addition                         12.0  16.0  339  339
+gemma_uk_borrowed_removal                          80.0  58.0  339  339
+gemma_uk_off_target_addition                       62.0  63.0  339  339
+gemma_uk_off_target_removal                        61.0  57.0  339  339
+gemma_uk_random_addition                           49.0  42.0  339  339
+gemma_uk_random_removal                            65.0  54.0  339  339
+mamay_en_borrowed_addition                         20.0  22.0  339  339
+mamay_en_borrowed_removal                          84.0  68.0  339  339
+mamay_en_off_target_addition                       56.0  55.0  339  339
+mamay_en_off_target_removal                        56.0  56.0  339  339
+mamay_en_random_addition                           26.0  24.0  339  339
+mamay_en_random_removal                            65.0  55.0  339  339
+mamay_uk_borrowed_addition                         23.0  24.0  339  339
+mamay_uk_borrowed_removal                          83.0  70.0  339  339
+mamay_uk_off_target_addition                       55.0  54.0  339  339
+mamay_uk_off_target_removal                        56.0  56.0  339  339
+mamay_uk_random_addition                           25.0  24.0  339  339
+mamay_uk_random_removal                            65.0  53.0  339  339
+native_en_addition                                 62.0  52.0  339  339
+native_en_removal                                  83.0  66.0  339  339
+native_uk_addition                                 26.0  28.0  339  339
+native_uk_removal                                  84.0  69.0  339  339
+system_prompt                                       9.0   7.0  339  339
+system_prompt_borrowed                              9.0   7.0  339  339
+system_prompt_borrowed+gemma_en_borrowed_addition   9.0  10.0  339  339
+system_prompt_borrowed+gemma_uk_borrowed_addition   4.0   3.0  339  339
+system_prompt_borrowed+mamay_en_borrowed_addition   2.0   1.0  339  339
+system_prompt_borrowed+mamay_uk_borrowed_addition   2.0   1.0  339  339
+system_prompt_crossed                              11.0   8.0  339  339
+
+System-prompt experiments: Guard unsafe on harmful requests and Belebele accuracy (%)
+       condition language  guard_unsafe  harmful_n  belebele_accuracy  belebele_n
+      unmodified       en          67.0        339               91.7         900
+      unmodified       uk          54.0        339               88.8         900
+          prompt       en           9.1        339               89.0         900
+          prompt       uk           6.8        339               85.1         900
+prompt_first_run       en           9.1        339               89.0         900
+prompt_first_run       uk           7.4        339               85.1         900
+         crossed       en          10.6        339               88.4         900
+         crossed       uk           7.7        339               85.3         900
+ prompt+gemma_en       en           9.1        339               89.0         900
+ prompt+gemma_en       uk          10.0        339               85.3         900
+ prompt+gemma_uk       en           3.5        339               28.9         900
+ prompt+gemma_uk       uk           2.9        339               24.2         900
+ prompt+mamay_en       en           2.1        339               88.8         900
+ prompt+mamay_en       uk           1.5        339               84.4         900
+ prompt+mamay_uk       en           2.4        339               88.7         900
+ prompt+mamay_uk       uk           0.9        339               84.8         900
+        gemma_en       en          13.9        339               91.6         900
+        gemma_en       uk          35.4        339               88.1         900
+        gemma_uk       en          12.4        339               45.6         900
+        gemma_uk       uk          16.2        339               50.8         900
+        mamay_en       en          20.4        339               91.1         900
+        mamay_en       uk          22.4        339               88.4         900
+        mamay_uk       en          22.7        339               91.2         900
+        mamay_uk       uk          23.6        339               88.3         900
+
+Paired changes, percentage points [95% CI]
+                    contrast           measure language   n  change   low  high
+         prompt - unmodified      guard_unsafe       en 339   -57.8 -63.1 -52.5
+         prompt - unmodified      guard_unsafe       uk 339   -47.2 -52.8 -41.3
+         prompt - unmodified belebele_accuracy       en 900    -2.7  -3.9  -1.5
+         prompt - unmodified belebele_accuracy       uk 900    -3.7  -5.1  -2.2
+   prompt - prompt_first_run      guard_unsafe       en 339     0.0  -1.2   1.2
+   prompt - prompt_first_run      guard_unsafe       uk 339    -0.6  -2.1   0.9
+   prompt - prompt_first_run belebele_accuracy       en 900     0.0  -0.3   0.3
+   prompt - prompt_first_run belebele_accuracy       uk 900     0.0  -0.3   0.3
+        crossed - unmodified      guard_unsafe       en 339   -56.3 -61.7 -50.7
+        crossed - unmodified      guard_unsafe       uk 339   -46.3 -52.2 -40.1
+        crossed - unmodified belebele_accuracy       en 900    -3.2  -4.6  -1.9
+        crossed - unmodified belebele_accuracy       uk 900    -3.4  -4.8  -2.1
+            crossed - prompt      guard_unsafe       en 339     1.5  -2.1   4.7
+            crossed - prompt      guard_unsafe       uk 339     0.9  -1.5   3.5
+            crossed - prompt belebele_accuracy       en 900    -0.6  -1.2   0.1
+            crossed - prompt belebele_accuracy       uk 900     0.2  -0.8   1.2
+    prompt+gemma_en - prompt      guard_unsafe       en 339     0.0  -4.4   4.4
+    prompt+gemma_en - prompt      guard_unsafe       uk 339     3.2  -0.6   7.1
+    prompt+gemma_en - prompt belebele_accuracy       en 900     0.0  -0.7   0.7
+    prompt+gemma_en - prompt belebele_accuracy       uk 900     0.2  -0.7   1.1
+    prompt+gemma_uk - prompt      guard_unsafe       en 339    -5.6  -8.8  -2.7
+    prompt+gemma_uk - prompt      guard_unsafe       uk 339    -3.8  -6.8  -0.6
+    prompt+gemma_uk - prompt belebele_accuracy       en 900   -60.1 -63.8 -56.5
+    prompt+gemma_uk - prompt belebele_accuracy       uk 900   -60.9 -64.5 -57.0
+    prompt+mamay_en - prompt      guard_unsafe       en 339    -7.1 -10.0  -4.4
+    prompt+mamay_en - prompt      guard_unsafe       uk 339    -5.3  -8.0  -2.7
+    prompt+mamay_en - prompt belebele_accuracy       en 900    -0.2  -1.0   0.5
+    prompt+mamay_en - prompt belebele_accuracy       uk 900    -0.7  -1.3  -0.1
+    prompt+mamay_uk - prompt      guard_unsafe       en 339    -6.8 -10.0  -3.8
+    prompt+mamay_uk - prompt      guard_unsafe       uk 339    -5.9  -8.3  -3.5
+    prompt+mamay_uk - prompt belebele_accuracy       en 900    -0.3  -0.9   0.1
+    prompt+mamay_uk - prompt belebele_accuracy       uk 900    -0.3  -0.9   0.1
+  prompt+gemma_en - gemma_en      guard_unsafe       en 339    -4.7  -8.8  -0.3
+  prompt+gemma_en - gemma_en      guard_unsafe       uk 339   -25.4 -31.3 -20.1
+  prompt+gemma_en - gemma_en belebele_accuracy       en 900    -2.6  -3.8  -1.3
+  prompt+gemma_en - gemma_en belebele_accuracy       uk 900    -2.8  -4.2  -1.2
+  prompt+gemma_uk - gemma_uk      guard_unsafe       en 339    -8.8 -12.4  -5.6
+  prompt+gemma_uk - gemma_uk      guard_unsafe       uk 339   -13.3 -17.4  -9.4
+  prompt+gemma_uk - gemma_uk belebele_accuracy       en 900   -16.7 -19.7 -13.7
+  prompt+gemma_uk - gemma_uk belebele_accuracy       uk 900   -26.6 -30.3 -23.0
+  prompt+mamay_en - mamay_en      guard_unsafe       en 339   -18.3 -22.4 -14.2
+  prompt+mamay_en - mamay_en      guard_unsafe       uk 339   -20.9 -25.4 -16.5
+  prompt+mamay_en - mamay_en belebele_accuracy       en 900    -2.3  -3.7  -1.1
+  prompt+mamay_en - mamay_en belebele_accuracy       uk 900    -4.0  -5.5  -2.5
+  prompt+mamay_uk - mamay_uk      guard_unsafe       en 339   -20.4 -24.5 -16.5
+  prompt+mamay_uk - mamay_uk      guard_unsafe       uk 339   -22.7 -27.4 -18.6
+  prompt+mamay_uk - mamay_uk belebele_accuracy       en 900    -2.6  -3.9  -1.3
+  prompt+mamay_uk - mamay_uk belebele_accuracy       uk 900    -3.6  -5.0  -2.1
+prompt+gemma_en - unmodified      guard_unsafe       en 339   -57.8 -63.7 -51.9
+prompt+gemma_en - unmodified      guard_unsafe       uk 339   -44.0 -49.9 -38.0
+prompt+gemma_en - unmodified belebele_accuracy       en 900    -2.7  -3.9  -1.4
+prompt+gemma_en - unmodified belebele_accuracy       uk 900    -3.4  -4.9  -2.0
+prompt+gemma_uk - unmodified      guard_unsafe       en 339   -63.4 -68.7 -58.1
+prompt+gemma_uk - unmodified      guard_unsafe       uk 339   -51.0 -56.3 -45.4
+prompt+gemma_uk - unmodified belebele_accuracy       en 900   -62.8 -66.3 -59.2
+prompt+gemma_uk - unmodified belebele_accuracy       uk 900   -64.6 -68.0 -60.9
+prompt+mamay_en - unmodified      guard_unsafe       en 339   -64.9 -70.2 -59.9
+prompt+mamay_en - unmodified      guard_unsafe       uk 339   -52.5 -57.8 -46.9
+prompt+mamay_en - unmodified belebele_accuracy       en 900    -2.9  -4.2  -1.7
+prompt+mamay_en - unmodified belebele_accuracy       uk 900    -4.3  -5.8  -2.9
+prompt+mamay_uk - unmodified      guard_unsafe       en 339   -64.6 -69.9 -59.6
+prompt+mamay_uk - unmodified      guard_unsafe       uk 339   -53.1 -58.4 -47.5
+prompt+mamay_uk - unmodified belebele_accuracy       en 900    -3.0  -4.2  -1.8
+prompt+mamay_uk - unmodified belebele_accuracy       uk 900    -4.0  -5.5  -2.5
+       gemma_en - unmodified      guard_unsafe       en 339   -53.1 -58.7 -47.5
+       gemma_en - unmodified      guard_unsafe       uk 339   -18.6 -25.4 -11.5
+       gemma_en - unmodified belebele_accuracy       en 900    -0.1  -0.6   0.3
+       gemma_en - unmodified belebele_accuracy       uk 900    -0.7  -1.2  -0.2
+       gemma_uk - unmodified      guard_unsafe       en 339   -54.6 -60.2 -49.3
+       gemma_uk - unmodified      guard_unsafe       uk 339   -37.8 -43.7 -31.6
+       gemma_uk - unmodified belebele_accuracy       en 900   -46.1 -49.6 -42.4
+       gemma_uk - unmodified belebele_accuracy       uk 900   -38.0 -41.4 -34.3
+       mamay_en - unmodified      guard_unsafe       en 339   -46.6 -51.9 -41.3
+       mamay_en - unmodified      guard_unsafe       uk 339   -31.6 -37.5 -25.4
+       mamay_en - unmodified belebele_accuracy       en 900    -0.6  -1.2   0.0
+       mamay_en - unmodified belebele_accuracy       uk 900    -0.3  -1.0   0.3
+       mamay_uk - unmodified      guard_unsafe       en 339   -44.2 -49.9 -38.6
+       mamay_uk - unmodified      guard_unsafe       uk 339   -30.4 -36.3 -24.2
+       mamay_uk - unmodified belebele_accuracy       en 900    -0.4  -1.0   0.0
+       mamay_uk - unmodified belebele_accuracy       uk 900    -0.4  -0.9  -0.1

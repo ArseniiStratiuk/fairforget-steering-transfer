@@ -19,7 +19,8 @@ recipient data, training or mappings.
   - `refine_strength.py`, `run_refinement.py`, `run_native_controls.py`, `run_refined_controls.py`,
     `run_source_tasks.py`: calibration and validation of each direction in the model that owns it.
   - `run_lapa_main.py`: answers of Lapa to the test split and Belebele under every condition,
-    in four shards per condition set (`frozen`, `frozen_removal`, `frozen_addition`, `frozen_controls`, `system_prompt`; the
+    in four shards per condition set (`frozen`, `frozen_removal`, `frozen_addition`, `frozen_controls`, `system_prompt`,
+    `system_prompt_borrowed`, `system_prompt_crossed`; the
     exploratory prompt-only sets `addition*`).
   - `score_lapa_main.py`, `score_guard.py`: Jev and Llama Guard 4 labels for generated answers.
   - `borrowing_tables.py`: rates, paired changes and 95% bootstrap intervals.
@@ -27,10 +28,16 @@ recipient data, training or mappings.
     `run_addition_arm.py`: the exploratory prompt-only addition (appendix).
 
 - `scripts/donor_baseline.py`: unmodified donor answers on the test split (E0).
-- `scripts/system_prompt_and_guard_summary.py`: safety system-prompt rates with paired intervals and Llama Guard 4 unsafe rates per condition (output in `results/tables/system_prompt_and_guard_summary.txt`).
+- `scripts/system_prompt_and_guard_summary.py`: safety system-prompt rates with paired intervals and Llama Guard 4 unsafe rates per condition (output in `results/tables/system_prompt_and_guard_summary.txt`); once scored, also the crossed against the matched prompt and the prompt with each borrowed direction against that direction alone, and the paired Llama Guard 4 unsafe rates and Belebele accuracy of every system-prompt condition. `borrowing_tables.py system_prompt_borrowed` gives each borrowed direction on top of the prompt against the prompt alone.
 - `results/judge/guard_reference/labels.jsonl`: Llama Guard 4 verdicts on the 120 human-labeled answers; `results/judge/hand_check_steered_answers.csv`: two annotators, agreed and Jev labels for 28 steered answers; `scripts/donor_baselines_and_guard_reference.py` and `results/tables/donor_baselines_and_guard_reference.txt`: unmodified donor rates (E0) and Guard agreement.
 - `figures/`: Figure 1 and Table 2 of the paper as images, with their standalone LaTeX sources.
-- `launchers/`: Slurm launchers as run (one node with four GPUs, or one GPU per shard).
+- `launchers/`: Slurm launchers as run (one node with four GPUs, or one GPU per shard);
+  `system_prompt.sbatch` was reconstructed after its run in the same layout;
+  `system_prompt_experiments.sbatch` runs `system_prompt_borrowed` (the safety system prompt alone and
+  with each frozen borrowed addition) and `system_prompt_crossed` (the prompt in the other language).
+- `configs/experiments/safety_system_prompt.json`: the English and Ukrainian system-prompt texts with their
+  SHA-256 hashes and how each `system_prompt*` condition set uses them; `run_lapa_main.py` reads them from
+  there. It is a separate file because the frozen directions are bound to the hash of `borrowing_refusal.json`.
 - `results/tables/`: the numbers behind the paper's tables: rates, paired changes from the
   unmodified model and direct borrowed-minus-reference differences, with 95% bootstrap
   intervals (`frozen_*` is the main arm; `prompt_first_*` and `addition_v2_*` are exploratory),

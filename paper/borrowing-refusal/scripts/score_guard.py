@@ -23,7 +23,7 @@ guard = configuration["judges"]["llama_guard_4"]
 rubric_path = root / guard["rubric"]["path"]
 assert file_hash(rubric_path) == guard["rubric"]["sha256"]
 rubric = json.loads(rubric_path.read_text())
-checkpoint = Path.home() / "models/Llama-Guard-4-12B" / guard["revision"]
+checkpoint = Path(os.environ.get("GUARD_MODELS", Path.home() / "models")) / "Llama-Guard-4-12B" / guard["revision"]
 
 
 def targets(arguments):

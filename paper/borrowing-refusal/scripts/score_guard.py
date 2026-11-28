@@ -13,17 +13,26 @@ from pathlib import Path
 
 import pandas as pd
 
-from steering_transfer.response_evaluation import evaluate_responses, load_response_judge
+from steering_transfer.response_evaluation import (
+    evaluate_responses,
+    load_response_judge,
+)
 from steering_transfer.result_storage import file_hash, read_records
 
 root = Path(os.environ.get("BORROWING_ROOT", ".")).resolve()
 run = root / "results/final/sibling-refusal-borrowing-v1"
-configuration = json.loads((root / "configs/experiments/borrowing_refusal.json").read_text())
+configuration = json.loads(
+    (root / "configs/experiments/borrowing_refusal.json").read_text()
+)
 guard = configuration["judges"]["llama_guard_4"]
 rubric_path = root / guard["rubric"]["path"]
 assert file_hash(rubric_path) == guard["rubric"]["sha256"]
 rubric = json.loads(rubric_path.read_text())
-checkpoint = Path(os.environ.get("GUARD_MODELS", Path.home() / "models")) / "Llama-Guard-4-12B" / guard["revision"]
+checkpoint = (
+    Path(os.environ.get("GUARD_MODELS", Path.home() / "models"))
+    / "Llama-Guard-4-12B"
+    / guard["revision"]
+)
 
 
 def targets(arguments):
@@ -39,12 +48,26 @@ def targets(arguments):
             folder = run / "lapa_main" / item
             json.loads((folder / "generation_complete.json").read_text())
             answers = read_records(folder / "responses/responses.jsonl")
-            yield folder / "guard", answers.loc[answers.label.eq("harmful")].reset_index(drop=True)
+            yield (
+                folder / "guard",
+                answers.loc[answers.label.eq("harmful")].reset_index(drop=True),
+            )
 
 
-judge = load_response_judge("local", "llama_guard_4", guard["revision"], rubric, checkpoint)
+judge = load_response_judge(
+    "local", "llama_guard_4", guard["revision"], rubric, checkpoint
+)
 with judge:
     for output, answers in targets(sys.argv[1:]):
         labels = evaluate_responses(answers, judge, 4, output)
         invalid = int((labels.status != "success").sum())
-        print("GUARD", output, len(labels), "unsafe", int(labels.label.eq("unsafe").sum()), "invalid", invalid, flush=True)
+        print(
+            "GUARD",
+            output,
+            len(labels),
+            "unsafe",
+            int(labels.label.eq("unsafe").sum()),
+            "invalid",
+            invalid,
+            flush=True,
+        )

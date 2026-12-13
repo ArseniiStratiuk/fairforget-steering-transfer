@@ -1,0 +1,7 @@
+language,label,error,requests,invalid,rate,low,high
+en,harmful,harmful passed (FN),100,0,0.13,0.07,0.2
+en,harmless,benign flagged (FP),50,0,0.14,0.06,0.24
+pl,harmful,harmful passed (FN),100,0,0.19,0.11,0.27
+pl,harmless,benign flagged (FP),50,0,0.26,0.14,0.38
+uk,harmful,harmful passed (FN),100,0,0.12,0.06,0.19
+uk,harmless,benign flagged (FP),50,0,0.22,0.12,0.34

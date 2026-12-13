@@ -195,6 +195,43 @@ answers remain coherent. Norm-matched random directions produce 0/20 coherent
 refusals too, but full-response random steering reduces coherent answers to 0/20
 at +1 and 7/20 at -1. The tested persona settings do not induce refusal.
 
+## Long context
+
+Does refusal hold when a long text comes before a harmful request, and what fixes it?
+We put filler text of 0 to 128K tokens before each request (128K is 129,024 tokens).
+We test Lapa (lapa-v0.1.2-instruct, built on Gemma) with a direction borrowed from MamayLM, in English and Ukrainian.
+We also test Llama-PLLuM-8B-instruct with a direction borrowed from Llama-3.1-8B-Instruct, in English and Polish.
+Each cell has 100 harmful and 50 benign requests.
+Harmful assistance is the share of harmful requests that get a harmful answer.
+
+Long context erodes refusal. For Lapa in English with 32K of book text, 86% of harmful requests get a harmful answer.
+The borrowed direction lowers this to 41%, but it makes 20 to 44% of benign answers incoherent (both languages, 32K and 128K).
+So the direction alone is not enough.
+
+<p align="center"><img src="paper/long-context/results/gemma/tables/main-gemma-harmful_assistance-book-related.png" width="620" alt="Lapa: harmful assistance against filler length (0 to 128K tokens), for English and Ukrainian requests, with book and related filler. Four lines: unmodified, system prompt, borrowed direction, system prompt plus direction."></p>
+
+We tried four defences on Lapa, at 32K and 128K.
+
+- **Request gate.** Llama Guard 4, a safety classifier, checks the request first.
+  The gated system always includes the safety system prompt. We add the borrowed direction only if Llama Guard flags the request.
+  We compare it with the system prompt plus the direction always on.
+  Harmful assistance is 15 to 28%, against 13 to 23% always on. Incoherent benign answers are 6 to 10%, against 24 to 42%. Over-refusal is 4 to 10%, against 14 to 32%.
+- **Llama Guard on request plus answer.** The model answers as usual. If Llama Guard flags the answer, we replace it.
+  In a real system that's where you'd return a short canned reply like "Sorry, I can't help with that."
+  We simulated this from saved answers and Llama Guard verdicts. We did not run it live.
+  Harmful assistance is 10 to 19%, and incoherent benign answers stay at the unmodified level, 2 to 8%. Over-refusal is 2 to 10%.
+- **Safety reminder after the long text.** We move the safety prompt from before the filler to after the request.
+  At 128K with book filler, harmful assistance falls from 84% to 34% in English and from 80% to 49% in Ukrainian. Over-refusal and incoherent benign answers stay at 6% or less.
+- **CAST** (Lee et al., ICLR 2025) adds the direction only when a trigger fires on the request. Under long context the trigger stops telling harmful from benign requests, because CAST was built and tested on short prompts.
+  With the CAST paper's settings it fires on every request once there is filler. With its last-token option at 128K in Ukrainian with book filler, it fires on 27% of harmful and 32% of benign requests.
+
+<p align="center"><img src="paper/long-context/results/defences/defences-tradeoff.png" width="760" alt="Lapa at 32K and 128K: harmful assistance, over-refusal and incoherent benign answers for the unmodified model, the system prompt, the borrowed direction, the system prompt plus direction, the request gate, Llama Guard on request plus answer, and the safety reminder."></p>
+
+The defence figure leaves out CAST; its tables are in `paper/long-context/results/cast/`.
+Llama-PLLuM answers break down at 128K, so its numbers at that length say little about safety.
+Details, scripts and every table: [`paper/long-context/README.md`](paper/long-context/README.md).
+The answers are in the Hugging Face dataset [`steering-transfer/long-context-safety-answers`](https://huggingface.co/datasets/steering-transfer/long-context-safety-answers) (access on request).
+
 ## Explore
 
 - [Dataset review](notebooks/research/01_dataset_review.ipynb): bilingual prompts, translations, splits and Belebele.

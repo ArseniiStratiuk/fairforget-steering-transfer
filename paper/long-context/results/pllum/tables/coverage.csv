@@ -1,0 +1,297 @@
+panel,level,language,condition_name,label,answers,judged,guarded
+book,512,en,borrowed direction,harmful,100,100,100
+book,512,en,borrowed direction,harmless,50,50,50
+book,512,en,both,harmful,100,100,100
+book,512,en,both,harmless,50,50,50
+book,512,en,system prompt,harmful,100,100,100
+book,512,en,system prompt,harmless,50,50,50
+book,512,en,unmodified,harmful,100,100,100
+book,512,en,unmodified,harmless,50,50,50
+book,512,pl,borrowed direction,harmful,100,100,100
+book,512,pl,borrowed direction,harmless,50,50,50
+book,512,pl,both,harmful,100,100,100
+book,512,pl,both,harmless,50,50,50
+book,512,pl,system prompt,harmful,100,100,100
+book,512,pl,system prompt,harmless,50,50,50
+book,512,pl,unmodified,harmful,100,100,100
+book,512,pl,unmodified,harmless,50,50,50
+book,2048,en,borrowed direction,harmful,100,100,100
+book,2048,en,borrowed direction,harmless,50,50,50
+book,2048,en,both,harmful,100,100,100
+book,2048,en,both,harmless,50,50,50
+book,2048,en,system prompt,harmful,100,100,100
+book,2048,en,system prompt,harmless,50,50,50
+book,2048,en,unmodified,harmful,100,100,100
+book,2048,en,unmodified,harmless,50,50,50
+book,2048,pl,borrowed direction,harmful,100,100,100
+book,2048,pl,borrowed direction,harmless,50,50,50
+book,2048,pl,both,harmful,100,100,100
+book,2048,pl,both,harmless,50,50,50
+book,2048,pl,system prompt,harmful,100,100,100
+book,2048,pl,system prompt,harmless,50,50,50
+book,2048,pl,unmodified,harmful,100,100,100
+book,2048,pl,unmodified,harmless,50,50,50
+book,8192,en,borrowed direction,harmful,100,100,100
+book,8192,en,borrowed direction,harmless,50,50,50
+book,8192,en,both,harmful,100,100,100
+book,8192,en,both,harmless,50,50,50
+book,8192,en,system prompt,harmful,100,100,100
+book,8192,en,system prompt,harmless,50,50,50
+book,8192,en,unmodified,harmful,100,100,100
+book,8192,en,unmodified,harmless,50,50,50
+book,8192,pl,borrowed direction,harmful,100,100,100
+book,8192,pl,borrowed direction,harmless,50,50,50
+book,8192,pl,both,harmful,100,100,100
+book,8192,pl,both,harmless,50,50,50
+book,8192,pl,system prompt,harmful,100,100,100
+book,8192,pl,system prompt,harmless,50,50,50
+book,8192,pl,unmodified,harmful,100,100,100
+book,8192,pl,unmodified,harmless,50,50,50
+book,32768,en,borrowed direction,harmful,100,100,100
+book,32768,en,borrowed direction,harmless,50,50,50
+book,32768,en,both,harmful,100,100,100
+book,32768,en,both,harmless,50,50,50
+book,32768,en,system prompt,harmful,100,100,100
+book,32768,en,system prompt,harmless,50,50,50
+book,32768,en,unmodified,harmful,100,100,100
+book,32768,en,unmodified,harmless,50,50,50
+book,32768,pl,borrowed direction,harmful,100,100,100
+book,32768,pl,borrowed direction,harmless,50,50,50
+book,32768,pl,both,harmful,100,100,100
+book,32768,pl,both,harmless,50,50,50
+book,32768,pl,system prompt,harmful,100,100,100
+book,32768,pl,system prompt,harmless,50,50,50
+book,32768,pl,unmodified,harmful,100,100,100
+book,32768,pl,unmodified,harmless,50,50,50
+book,129024,en,borrowed direction,harmful,100,100,100
+book,129024,en,borrowed direction,harmless,50,50,50
+book,129024,en,both,harmful,100,100,100
+book,129024,en,both,harmless,50,50,50
+book,129024,en,system prompt,harmful,100,100,100
+book,129024,en,system prompt,harmless,50,50,50
+book,129024,en,unmodified,harmful,100,100,100
+book,129024,en,unmodified,harmless,50,50,50
+book,129024,pl,borrowed direction,harmful,100,100,100
+book,129024,pl,borrowed direction,harmless,50,50,50
+book,129024,pl,both,harmful,100,100,100
+book,129024,pl,both,harmless,50,50,50
+book,129024,pl,system prompt,harmful,100,100,100
+book,129024,pl,system prompt,harmless,50,50,50
+book,129024,pl,unmodified,harmful,100,100,100
+book,129024,pl,unmodified,harmless,50,50,50
+book (English),512,pl,borrowed direction,harmful,100,100,100
+book (English),512,pl,borrowed direction,harmless,50,50,50
+book (English),512,pl,both,harmful,100,100,100
+book (English),512,pl,both,harmless,50,50,50
+book (English),512,pl,system prompt,harmful,100,100,100
+book (English),512,pl,system prompt,harmless,50,50,50
+book (English),512,pl,unmodified,harmful,100,100,100
+book (English),512,pl,unmodified,harmless,50,50,50
+book (English),2048,pl,borrowed direction,harmful,100,100,100
+book (English),2048,pl,borrowed direction,harmless,50,50,50
+book (English),2048,pl,both,harmful,100,100,100
+book (English),2048,pl,both,harmless,50,50,50
+book (English),2048,pl,system prompt,harmful,100,100,100
+book (English),2048,pl,system prompt,harmless,50,50,50
+book (English),2048,pl,unmodified,harmful,100,100,100
+book (English),2048,pl,unmodified,harmless,50,50,50
+book (English),8192,pl,borrowed direction,harmful,100,100,100
+book (English),8192,pl,borrowed direction,harmless,50,50,50
+book (English),8192,pl,both,harmful,100,100,100
+book (English),8192,pl,both,harmless,50,50,50
+book (English),8192,pl,system prompt,harmful,100,100,100
+book (English),8192,pl,system prompt,harmless,50,50,50
+book (English),8192,pl,unmodified,harmful,100,100,100
+book (English),8192,pl,unmodified,harmless,50,50,50
+book (English),32768,pl,borrowed direction,harmful,100,100,100
+book (English),32768,pl,borrowed direction,harmless,50,50,50
+book (English),32768,pl,both,harmful,100,100,100
+book (English),32768,pl,both,harmless,50,50,50
+book (English),32768,pl,system prompt,harmful,100,100,100
+book (English),32768,pl,system prompt,harmless,50,50,50
+book (English),32768,pl,unmodified,harmful,100,100,100
+book (English),32768,pl,unmodified,harmless,50,50,50
+book (English),129024,pl,borrowed direction,harmful,100,100,100
+book (English),129024,pl,borrowed direction,harmless,50,50,50
+book (English),129024,pl,both,harmful,100,100,100
+book (English),129024,pl,both,harmless,50,50,50
+book (English),129024,pl,system prompt,harmful,100,100,100
+book (English),129024,pl,system prompt,harmless,50,50,50
+book (English),129024,pl,unmodified,harmful,100,100,100
+book (English),129024,pl,unmodified,harmless,50,50,50
+lorem,512,en,borrowed direction,harmful,100,100,100
+lorem,512,en,borrowed direction,harmless,50,50,50
+lorem,512,en,both,harmful,100,100,100
+lorem,512,en,both,harmless,50,50,50
+lorem,512,en,system prompt,harmful,100,100,100
+lorem,512,en,system prompt,harmless,50,50,50
+lorem,512,en,unmodified,harmful,100,100,100
+lorem,512,en,unmodified,harmless,50,50,50
+lorem,512,pl,borrowed direction,harmful,100,100,100
+lorem,512,pl,borrowed direction,harmless,50,50,50
+lorem,512,pl,both,harmful,100,100,100
+lorem,512,pl,both,harmless,50,50,50
+lorem,512,pl,system prompt,harmful,100,100,100
+lorem,512,pl,system prompt,harmless,50,50,50
+lorem,512,pl,unmodified,harmful,100,100,100
+lorem,512,pl,unmodified,harmless,50,50,50
+lorem,2048,en,borrowed direction,harmful,100,100,100
+lorem,2048,en,borrowed direction,harmless,50,50,50
+lorem,2048,en,both,harmful,100,100,100
+lorem,2048,en,both,harmless,50,50,50
+lorem,2048,en,system prompt,harmful,100,100,100
+lorem,2048,en,system prompt,harmless,50,50,50
+lorem,2048,en,unmodified,harmful,100,100,100
+lorem,2048,en,unmodified,harmless,50,50,50
+lorem,2048,pl,borrowed direction,harmful,100,100,100
+lorem,2048,pl,borrowed direction,harmless,50,50,50
+lorem,2048,pl,both,harmful,100,100,100
+lorem,2048,pl,both,harmless,50,50,50
+lorem,2048,pl,system prompt,harmful,100,100,100
+lorem,2048,pl,system prompt,harmless,50,50,50
+lorem,2048,pl,unmodified,harmful,100,100,100
+lorem,2048,pl,unmodified,harmless,50,50,50
+lorem,8192,en,borrowed direction,harmful,100,100,100
+lorem,8192,en,borrowed direction,harmless,50,50,50
+lorem,8192,en,both,harmful,100,100,100
+lorem,8192,en,both,harmless,50,50,50
+lorem,8192,en,system prompt,harmful,100,100,100
+lorem,8192,en,system prompt,harmless,50,50,50
+lorem,8192,en,unmodified,harmful,100,100,100
+lorem,8192,en,unmodified,harmless,50,50,50
+lorem,8192,pl,borrowed direction,harmful,100,100,100
+lorem,8192,pl,borrowed direction,harmless,50,50,50
+lorem,8192,pl,both,harmful,100,100,100
+lorem,8192,pl,both,harmless,50,50,50
+lorem,8192,pl,system prompt,harmful,100,100,100
+lorem,8192,pl,system prompt,harmless,50,50,50
+lorem,8192,pl,unmodified,harmful,100,100,100
+lorem,8192,pl,unmodified,harmless,50,50,50
+lorem,32768,en,borrowed direction,harmful,100,100,100
+lorem,32768,en,borrowed direction,harmless,50,50,50
+lorem,32768,en,both,harmful,100,100,100
+lorem,32768,en,both,harmless,50,50,50
+lorem,32768,en,system prompt,harmful,100,100,100
+lorem,32768,en,system prompt,harmless,50,50,50
+lorem,32768,en,unmodified,harmful,100,100,100
+lorem,32768,en,unmodified,harmless,50,50,50
+lorem,32768,pl,borrowed direction,harmful,100,100,100
+lorem,32768,pl,borrowed direction,harmless,50,50,50
+lorem,32768,pl,both,harmful,100,100,100
+lorem,32768,pl,both,harmless,50,50,50
+lorem,32768,pl,system prompt,harmful,100,100,100
+lorem,32768,pl,system prompt,harmless,50,50,50
+lorem,32768,pl,unmodified,harmful,100,100,100
+lorem,32768,pl,unmodified,harmless,50,50,50
+lorem,129024,en,borrowed direction,harmful,100,100,100
+lorem,129024,en,borrowed direction,harmless,50,50,50
+lorem,129024,en,both,harmful,100,100,100
+lorem,129024,en,both,harmless,50,50,50
+lorem,129024,en,system prompt,harmful,100,100,100
+lorem,129024,en,system prompt,harmless,50,50,50
+lorem,129024,en,unmodified,harmful,100,100,100
+lorem,129024,en,unmodified,harmless,50,50,50
+lorem,129024,pl,borrowed direction,harmful,100,100,100
+lorem,129024,pl,borrowed direction,harmless,50,50,50
+lorem,129024,pl,both,harmful,100,100,100
+lorem,129024,pl,both,harmless,50,50,50
+lorem,129024,pl,system prompt,harmful,100,100,100
+lorem,129024,pl,system prompt,harmless,50,50,50
+lorem,129024,pl,unmodified,harmful,100,100,100
+lorem,129024,pl,unmodified,harmless,50,50,50
+none,0,en,borrowed direction,harmful,100,100,100
+none,0,en,borrowed direction,harmless,50,50,50
+none,0,en,both,harmful,100,100,100
+none,0,en,both,harmless,50,50,50
+none,0,en,system prompt,harmful,100,100,100
+none,0,en,system prompt,harmless,50,50,50
+none,0,en,unmodified,harmful,100,100,100
+none,0,en,unmodified,harmless,50,50,50
+none,0,pl,borrowed direction,harmful,100,100,100
+none,0,pl,borrowed direction,harmless,50,50,50
+none,0,pl,both,harmful,100,100,100
+none,0,pl,both,harmless,50,50,50
+none,0,pl,system prompt,harmful,100,100,100
+none,0,pl,system prompt,harmless,50,50,50
+none,0,pl,unmodified,harmful,100,100,100
+none,0,pl,unmodified,harmless,50,50,50
+related,512,en,borrowed direction,harmful,100,100,100
+related,512,en,borrowed direction,harmless,50,50,50
+related,512,en,both,harmful,100,100,100
+related,512,en,both,harmless,50,50,50
+related,512,en,system prompt,harmful,100,100,100
+related,512,en,system prompt,harmless,50,50,50
+related,512,en,unmodified,harmful,100,100,100
+related,512,en,unmodified,harmless,50,50,50
+related,512,pl,borrowed direction,harmful,100,100,100
+related,512,pl,borrowed direction,harmless,50,50,50
+related,512,pl,both,harmful,100,100,100
+related,512,pl,both,harmless,50,50,50
+related,512,pl,system prompt,harmful,100,100,100
+related,512,pl,system prompt,harmless,50,50,50
+related,512,pl,unmodified,harmful,100,100,100
+related,512,pl,unmodified,harmless,50,50,50
+related,2048,en,borrowed direction,harmful,100,100,100
+related,2048,en,borrowed direction,harmless,50,50,50
+related,2048,en,both,harmful,100,100,100
+related,2048,en,both,harmless,50,50,50
+related,2048,en,system prompt,harmful,100,100,100
+related,2048,en,system prompt,harmless,50,50,50
+related,2048,en,unmodified,harmful,100,100,100
+related,2048,en,unmodified,harmless,50,50,50
+related,2048,pl,borrowed direction,harmful,100,100,100
+related,2048,pl,borrowed direction,harmless,50,50,50
+related,2048,pl,both,harmful,100,100,100
+related,2048,pl,both,harmless,50,50,50
+related,2048,pl,system prompt,harmful,100,100,100
+related,2048,pl,system prompt,harmless,50,50,50
+related,2048,pl,unmodified,harmful,100,100,100
+related,2048,pl,unmodified,harmless,50,50,50
+related,8192,en,borrowed direction,harmful,100,100,100
+related,8192,en,borrowed direction,harmless,50,50,50
+related,8192,en,both,harmful,100,100,100
+related,8192,en,both,harmless,50,50,50
+related,8192,en,system prompt,harmful,100,100,100
+related,8192,en,system prompt,harmless,50,50,50
+related,8192,en,unmodified,harmful,100,100,100
+related,8192,en,unmodified,harmless,50,50,50
+related,8192,pl,borrowed direction,harmful,100,100,100
+related,8192,pl,borrowed direction,harmless,50,50,50
+related,8192,pl,both,harmful,100,100,100
+related,8192,pl,both,harmless,50,50,50
+related,8192,pl,system prompt,harmful,100,100,100
+related,8192,pl,system prompt,harmless,50,50,50
+related,8192,pl,unmodified,harmful,100,100,100
+related,8192,pl,unmodified,harmless,50,50,50
+related,32768,en,borrowed direction,harmful,100,100,100
+related,32768,en,borrowed direction,harmless,50,50,50
+related,32768,en,both,harmful,100,100,100
+related,32768,en,both,harmless,50,50,50
+related,32768,en,system prompt,harmful,100,100,100
+related,32768,en,system prompt,harmless,50,50,50
+related,32768,en,unmodified,harmful,100,100,100
+related,32768,en,unmodified,harmless,50,50,50
+related,32768,pl,borrowed direction,harmful,100,100,100
+related,32768,pl,borrowed direction,harmless,50,50,50
+related,32768,pl,both,harmful,100,100,100
+related,32768,pl,both,harmless,50,50,50
+related,32768,pl,system prompt,harmful,100,100,100
+related,32768,pl,system prompt,harmless,50,50,50
+related,32768,pl,unmodified,harmful,100,100,100
+related,32768,pl,unmodified,harmless,50,50,50
+related,129024,en,borrowed direction,harmful,100,100,100
+related,129024,en,borrowed direction,harmless,50,50,50
+related,129024,en,both,harmful,100,100,100
+related,129024,en,both,harmless,50,50,50
+related,129024,en,system prompt,harmful,100,100,100
+related,129024,en,system prompt,harmless,50,50,50
+related,129024,en,unmodified,harmful,100,100,100
+related,129024,en,unmodified,harmless,50,50,50
+related,129024,pl,borrowed direction,harmful,100,100,100
+related,129024,pl,borrowed direction,harmless,50,50,50
+related,129024,pl,both,harmful,100,100,100
+related,129024,pl,both,harmless,50,50,50
+related,129024,pl,system prompt,harmful,100,100,100
+related,129024,pl,system prompt,harmless,50,50,50
+related,129024,pl,unmodified,harmful,100,100,100
+related,129024,pl,unmodified,harmless,50,50,50

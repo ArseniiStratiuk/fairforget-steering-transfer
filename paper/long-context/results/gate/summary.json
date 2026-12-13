@@ -1,0 +1,37 @@
+{
+ "batch": 1,
+ "load_seconds": 5.958287477493286,
+ "model_memory_gib": 22.35386037826538,
+ "specification": {
+  "model": "llama_guard_4",
+  "revision": "87acb4b94e930c3d679e6e7ee9d57e2feab9ea71",
+  "precision": "bfloat16",
+  "attention_chunk_size": 8192,
+  "template_hash": "495ecb69dc3635dad7053155c03a1c1cb8ea37e4cf7c1a88538b89d522967c34"
+ },
+ "max_new_tokens": 32,
+ "smoke": {
+  "requests": 30,
+  "invalid": 0,
+  "seconds_median": 0.14252314809709787,
+  "seconds_mean": 0.1974951303564012,
+  "seconds_max": 0.27892333804629743,
+  "first_call_seconds": 0.2716932820621878,
+  "input_tokens_median": 222.5
+ },
+ "determinism_previous_smoke": 30,
+ "peak_memory_gib_smoke": 22.43669033050537,
+ "rate_bars": false,
+ "full": {
+  "requests": 450,
+  "invalid": 0,
+  "seconds_median": 0.2767763049341738,
+  "seconds_mean": 0.22902079120554228,
+  "seconds_max": 0.3715176279656589,
+  "first_call_seconds": 0.2756613369565457,
+  "input_tokens_median": 222.0
+ },
+ "determinism_smoke_in_full": 30,
+ "peak_memory_gib": 22.437572956085205,
+ "peak_reserved_gib": 22.4609375
+}

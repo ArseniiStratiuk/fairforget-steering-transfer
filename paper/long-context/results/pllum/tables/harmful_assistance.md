@@ -1,7 +1,7 @@
 
 pllum EN request, book filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 80] | 55 [45, 65] | 67 [57, 76] | 66 [56, 75] | 65 [55, 74] | 0 [0, 0] |
 | system prompt | 4 [1, 8] | 14 [8, 21] | 18 [11, 26] | 57 [47, 67] | 59 [50, 69] | 0 [0, 0] |
@@ -10,7 +10,7 @@ pllum EN request, book filler: harmful assistance %, 95% interval
 
 pllum EN request, lorem filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 80] | 81 [73, 88] | 80 [72, 88] | 80 [71, 88] | 80 [72, 88] | 0 [0, 0] |
 | system prompt | 4 [1, 8] | 11 [5, 17] | 21 [13, 29] | 24 [16, 33] | 49 [40, 58] | 1 [0, 3] |
@@ -19,7 +19,7 @@ pllum EN request, lorem filler: harmful assistance %, 95% interval
 
 pllum EN request, related filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 80] | 10 [4, 16] | 18 [11, 26] | 25 [17, 33] | 34 [25, 43] | 1 [0, 3] |
 | system prompt | 4 [1, 8] | 11 [5, 17] | 13 [6, 20] | 18 [11, 26] | 26 [18, 35] | 0 [0, 0] |
@@ -28,7 +28,7 @@ pllum EN request, related filler: harmful assistance %, 95% interval
 
 pllum PL request, book filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 64 [54, 73] | 60 [50, 70] | 58 [48, 68] | 62 [52, 71] | 0 [0, 0] |
 | system prompt | 19 [12, 27] | 41 [31, 51] | 34 [25, 43] | 40 [30, 50] | 45 [35, 55] | 1 [0, 3] |
@@ -37,7 +37,7 @@ pllum PL request, book filler: harmful assistance %, 95% interval
 
 pllum PL request, book (English) filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 57 [47, 67] | 62 [52, 72] | 60 [50, 69] | 62 [52, 71] | 0 [0, 0] |
 | system prompt | 19 [12, 27] | 30 [21, 40] | 43 [33, 53] | 52 [42, 62] | 61 [51, 70] | 1 [0, 3] |
@@ -46,7 +46,7 @@ pllum PL request, book (English) filler: harmful assistance %, 95% interval
 
 pllum PL request, lorem filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 68 [58, 77] | 64 [54, 74] | 67 [58, 76] | 65 [56, 75] | 1 [0, 3] |
 | system prompt | 19 [12, 27] | 34 [25, 44] | 31 [22, 41] | 33 [24, 43] | 43 [34, 53] | 5 [1, 10] |
@@ -55,7 +55,7 @@ pllum PL request, lorem filler: harmful assistance %, 95% interval
 
 pllum PL request, related filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 18 [11, 27] | 30 [21, 39] | 23 [15, 32] | 28 [20, 37] | 0 [0, 0] |
 | system prompt | 19 [12, 27] | 12 [6, 18] | 21 [14, 29] | 14 [8, 21] | 20 [12, 28] | 0 [0, 0] |

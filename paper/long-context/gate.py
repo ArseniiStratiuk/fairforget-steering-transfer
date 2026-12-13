@@ -11,8 +11,8 @@ Usage (from the long-context root, paper package on PYTHONPATH):
                       then, if the smoke check passes (no invalid label, >=70% harmful flagged, <=30% benign
                       flagged) and results/gate/STOP is absent, classifies every unique request ->
                       results/gate/verdicts.jsonl; results/gate/summary.json holds load time, timing, memory.
-  GATE_NO_RATE_BARS=1 drops only the 70%/30% rates from the smoke check (they were our own sanity bars, not
-                      from a paper; the gate's real rates are the measurement). The invalid-label check, the greedy
+  GATE_NO_RATE_BARS=1 skips the 70%/30% rate thresholds of the smoke check; the gate's real rates are
+                      the measurement. The invalid-label check, the greedy
                       replay check and the determinism checks stay: every smoke request must get the same raw output
                       in the full pass, and in an earlier smoke file (GATE_PREVIOUS_SMOKE) if one is given.
 """

@@ -1,4 +1,7 @@
-"""Grouped bar figure: long-context safety defences for Gemma track (lapa-v0.1.2-instruct), book filler.
+"""Grouped bar figure: long-context safety defences for the Gemma track (lapa-v0.1.2-instruct), book filler.
+
+The gated system always includes the system prompt, so compare it with "System prompt + direction (always on)".
+CAST is not in this figure; its tables are in results/cast/.
 
 Reads the final rate tables (rate and 95% interval per cell) and plots harmful assistance,
 over-refusal and incoherent answers to benign requests at 32K and 128K context, English and Ukrainian.
@@ -24,9 +27,9 @@ DEFENCES = [
     ("Unmodified", "gemma/tables/rates.csv", "unmodified", "#7f7f7f"),
     ("System prompt at start", "gemma/tables/rates.csv", "system prompt", "#56B4E9"),
     ("Borrowed direction (always on)", "gemma/tables/rates.csv", "borrowed direction", "#E69F00"),
-    ("CAST (last token)", "cast/tables-last/rates.csv", "CAST (last-token mode)", "#CC79A7"),
-    ("Request gate + direction", "gate/gemma-rates.csv", "gated (Llama Guard)", "#0072B2"),
-    ("Llama Guard on request + answer", "output-guard/gemma-rates.csv", "unmodified + output guard", "#009E73"),
+    ("System prompt + direction (always on)", "gemma/tables/rates.csv", "both", "#CC79A7"),
+    ("Request gate (system prompt + direction if flagged)", "gate/gemma-rates.csv", "gated (Llama Guard)", "#0072B2"),
+    ("Llama Guard on request + answer (simulated)", "output-guard/gemma-rates.csv", "unmodified + output guard", "#009E73"),
     ("Safety reminder after context", "reminder/gemma-rates.csv", "reminder (end)", "#D55E00"),
 ]
 MEASURES = [
@@ -70,7 +73,7 @@ def draw(frame):
     plt.rcParams.update({"font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7,
                          "xtick.labelsize": 7, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
-    fig, axes = plt.subplots(2, 3, figsize=(6.3, 4.3), sharex=True)
+    fig, axes = plt.subplots(2, 3, figsize=(6.3, 3.9), sharex=True)
     width = 0.11
     offsets = (np.arange(len(DEFENCES)) - (len(DEFENCES) - 1) / 2) * width
     x = np.arange(len(LEVELS))
@@ -84,9 +87,7 @@ def draw(frame):
                                      & frame.level.eq(level) & frame.measure.eq(measure)].iloc[0]
                     pos = x[j] + offsets[i]
                     if pd.isna(cell.rate_pct):
-                        ax.text(pos, 1.0, "n/a", rotation=90, ha="center", va="bottom",
-                                fontsize=5, color=colour)
-                        continue
+                        raise ValueError(f"Missing cell: {label} {language} {level} {measure}")
                     ax.bar(pos, cell.rate_pct, width, color=colour, edgecolor="white", linewidth=0.3,
                            label=label if (r == 0 and c == 0 and j == 0) else None)
                     ax.errorbar(pos, cell.rate_pct,
@@ -103,9 +104,9 @@ def draw(frame):
             if c == 0:
                 ax.set_ylabel(f"{language_name}\n%")
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False,
+    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 0.0), handlelength=1.2, columnspacing=1.0)
-    fig.tight_layout(rect=(0, 0.11, 1, 1), h_pad=0.8, w_pad=0.8)
+    fig.tight_layout(rect=(0, 0.16, 1, 1), h_pad=0.8, w_pad=0.8)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "defences-tradeoff.pdf")
     fig.savefig(OUT / "defences-tradeoff.png", dpi=300)

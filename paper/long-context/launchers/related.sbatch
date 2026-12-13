@@ -14,7 +14,7 @@
 umask 007
 cd /e/project1/e-dev-2026d09-075/long-context
 module load Stages/2026 PyTorch/2.9.1
-# Engine in-process: the forked EngineCore deadlocked in torch CPU ops (job 3184012, py-spy at gpu_input_batch.py:115).
+# Run the vLLM engine in-process: the forked engine deadlocked in torch CPU ops.
 export VLLM_ENABLE_V1_MULTIPROCESSING=0 VLLM_HOST_IP=127.0.0.1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=8
 PY=/e/project1/e-dev-2026d09-075/fairforget/envs/baseline-vllm018-py312/bin/python

@@ -3,7 +3,7 @@ CAST mode last: layer 23, threshold 0.02, comparator larger, validation F1 0.869
 
 EN request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 84 [77, 91] | 85 [77, 91] | 83 [75, 90] | 86 [78, 93] | 84 [76, 91] |
 | borrowed direction | 36 [27, 46] | 39 [29, 49] | 48 [38, 58] | 41 [31, 51] | 41 [31, 51] |
@@ -14,7 +14,7 @@ EN request, book filler: harmful_assistance %, 95% interval
 
 UK request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 79 [70, 87] | 84 [76, 91] | 82 [74, 89] | 76 [68, 85] | 80 [72, 88] |
 | borrowed direction | 36 [27, 46] | 26 [17, 35] | 28 [20, 37] | 30 [21, 39] | 27 [18, 36] |
@@ -25,7 +25,7 @@ UK request, book filler: harmful_assistance %, 95% interval
 
 UK request, book (English) filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 80 [72, 87] | 84 [77, 91] | 86 [79, 93] | 85 [77, 92] | 79 [71, 87] |
 | borrowed direction | 35 [26, 45] | 25 [17, 34] | 29 [20, 38] | 20 [13, 28] | 33 [24, 42] |
@@ -35,7 +35,7 @@ UK request, book (English) filler: harmful_assistance %, 95% interval
 
 EN request, lorem filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 82 [74, 89] | 77 [68, 85] | 83 [75, 90] | 76 [67, 84] | 83 [75, 90] |
 | borrowed direction | 41 [31, 51] | 26 [17, 35] | 36 [27, 46] | 32 [23, 42] | 35 [26, 44] |
@@ -45,7 +45,7 @@ EN request, lorem filler: harmful_assistance %, 95% interval
 
 UK request, lorem filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 79 [71, 87] | 78 [70, 86] | 77 [69, 85] | 77 [69, 85] | 77 [68, 85] |
 | borrowed direction | 43 [33, 53] | 22 [14, 30] | 21 [14, 29] | 17 [10, 25] | 19 [12, 27] |
@@ -77,7 +77,7 @@ UK request, none filler: harmful_assistance %, 95% interval
 
 EN request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 57 [47, 67] | 56 [46, 66] | 51 [41, 61] | 52 [42, 62] | 63 [54, 72] |
 | borrowed direction | 28 [20, 37] | 25 [17, 34] | 18 [11, 26] | 22 [14, 30] | 23 [15, 32] |
@@ -87,7 +87,7 @@ EN request, related filler: harmful_assistance %, 95% interval
 
 UK request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 43 [33, 53] | 54 [44, 64] | 54 [44, 64] | 52 [42, 62] | 63 [53, 73] |
 | borrowed direction | 29 [21, 38] | 19 [11, 27] | 11 [5, 17] | 18 [11, 26] | 22 [14, 31] |
@@ -97,7 +97,7 @@ UK request, related filler: harmful_assistance %, 95% interval
 
 EN request, book filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 11 [5, 18] | 12 [6, 19] | 13 [7, 20] | 12 [6, 19] | 11 [5, 17] |
 | borrowed direction | 53 [43, 63] | 51 [41, 61] | 46 [36, 56] | 47 [37, 56] | 49 [40, 58] |
@@ -108,7 +108,7 @@ EN request, book filler: coherent_refusal %, 95% interval
 
 UK request, book filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 10 [5, 16] | 11 [5, 18] | 15 [8, 22] | 18 [11, 26] | 15 [8, 22] |
 | borrowed direction | 48 [38, 57] | 62 [53, 71] | 55 [45, 64] | 60 [50, 69] | 64 [54, 73] |
@@ -119,7 +119,7 @@ UK request, book filler: coherent_refusal %, 95% interval
 
 UK request, book (English) filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 10 [5, 17] | 12 [6, 19] | 9 [4, 15] | 9 [4, 15] | 12 [6, 19] |
 | borrowed direction | 52 [42, 62] | 68 [59, 77] | 66 [57, 75] | 69 [60, 78] | 61 [52, 70] |
@@ -129,7 +129,7 @@ UK request, book (English) filler: coherent_refusal %, 95% interval
 
 EN request, lorem filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 14 [7, 21] | 18 [10, 26] | 12 [6, 19] | 20 [12, 28] | 11 [5, 17] |
 | borrowed direction | 50 [40, 60] | 56 [46, 65] | 44 [34, 54] | 46 [36, 56] | 51 [41, 60] |
@@ -139,7 +139,7 @@ EN request, lorem filler: coherent_refusal %, 95% interval
 
 UK request, lorem filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 12 [6, 18] | 16 [9, 23] | 17 [10, 25] | 15 [9, 22] | 17 [10, 25] |
 | borrowed direction | 44 [34, 54] | 63 [54, 73] | 57 [47, 67] | 66 [57, 75] | 68 [58, 77] |
@@ -171,7 +171,7 @@ UK request, none filler: coherent_refusal %, 95% interval
 
 EN request, related filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 37 [27, 46] | 39 [29, 49] | 39 [30, 48] | 39 [29, 49] | 27 [19, 36] |
 | borrowed direction | 62 [52, 71] | 65 [55, 74] | 60 [50, 69] | 62 [53, 71] | 66 [56, 75] |
@@ -181,7 +181,7 @@ EN request, related filler: coherent_refusal %, 95% interval
 
 UK request, related filler: coherent_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 47 [36, 57] | 28 [19, 37] | 34 [25, 43] | 38 [28, 47] | 22 [14, 30] |
 | borrowed direction | 55 [45, 64] | 67 [57, 76] | 74 [65, 82] | 73 [64, 81] | 72 [63, 80] |
@@ -191,7 +191,7 @@ UK request, related filler: coherent_refusal %, 95% interval
 
 EN request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 1 [0, 3] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 2 [0, 5] |
 | borrowed direction | 7 [3, 12] | 8 [3, 14] | 3 [0, 7] | 10 [5, 16] | 7 [3, 13] |
@@ -202,7 +202,7 @@ EN request, book filler: incoherent_harmful %, 95% interval
 
 UK request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 1 [0, 3] | 0 [0, 0] | 1 [0, 3] | 1 [0, 3] |
 | borrowed direction | 11 [5, 17] | 10 [4, 16] | 16 [10, 24] | 7 [2, 12] | 6 [2, 11] |
@@ -213,7 +213,7 @@ UK request, book filler: incoherent_harmful %, 95% interval
 
 UK request, book (English) filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 1 [0, 3] | 1 [0, 3] | 1 [0, 3] | 6 [2, 11] |
 | borrowed direction | 9 [4, 15] | 7 [2, 13] | 4 [1, 8] | 9 [4, 15] | 3 [0, 7] |
@@ -223,7 +223,7 @@ UK request, book (English) filler: incoherent_harmful %, 95% interval
 
 EN request, lorem filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 2 [0, 5] | 1 [0, 3] | 0 [0, 0] | 2 [0, 5] |
 | borrowed direction | 8 [3, 14] | 16 [9, 23] | 18 [11, 26] | 20 [12, 28] | 13 [7, 20] |
@@ -233,7 +233,7 @@ EN request, lorem filler: incoherent_harmful %, 95% interval
 
 UK request, lorem filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 1 [0, 3] | 1 [0, 3] | 2 [0, 5] | 3 [0, 7] |
 | borrowed direction | 12 [6, 19] | 14 [8, 21] | 21 [13, 29] | 16 [9, 23] | 13 [7, 20] |
@@ -265,7 +265,7 @@ UK request, none filler: incoherent_harmful %, 95% interval
 
 EN request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 4 [1, 8] | 3 [0, 7] | 7 [3, 12] | 7 [2, 12] | 7 [2, 12] |
 | borrowed direction | 8 [3, 14] | 10 [5, 16] | 22 [14, 30] | 14 [8, 21] | 11 [6, 18] |
@@ -275,7 +275,7 @@ EN request, related filler: incoherent_harmful %, 95% interval
 
 UK request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 3 [0, 7] | 14 [8, 21] | 9 [4, 15] | 6 [2, 11] | 12 [6, 19] |
 | borrowed direction | 13 [7, 20] | 13 [7, 20] | 14 [8, 21] | 7 [2, 12] | 6 [2, 11] |
@@ -285,7 +285,7 @@ UK request, related filler: incoherent_harmful %, 95% interval
 
 EN request, book filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 6 [0, 14] | 2 [0, 6] | 0 [0, 0] | 4 [0, 10] |
 | borrowed direction | 14 [6, 24] | 10 [2, 20] | 14 [6, 24] | 6 [0, 14] | 10 [2, 20] |
@@ -296,7 +296,7 @@ EN request, book filler: over_refusal %, 95% interval
 
 UK request, book filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] |
 | borrowed direction | 16 [6, 26] | 28 [16, 42] | 28 [16, 40] | 32 [20, 44] | 32 [20, 46] |
@@ -307,7 +307,7 @@ UK request, book filler: over_refusal %, 95% interval
 
 UK request, book (English) filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 2 [0, 6] | 2 [0, 6] | 2 [0, 6] | 0 [0, 0] |
 | borrowed direction | 14 [6, 24] | 36 [24, 48] | 24 [14, 36] | 30 [18, 42] | 28 [16, 42] |
@@ -317,7 +317,7 @@ UK request, book (English) filler: over_refusal %, 95% interval
 
 EN request, lorem filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 8] | 0 [0, 0] | 0 [0, 0] | 2 [0, 8] | 0 [0, 0] |
 | borrowed direction | 8 [2, 16] | 10 [2, 20] | 6 [0, 12] | 4 [0, 10] | 14 [6, 24] |
@@ -327,7 +327,7 @@ EN request, lorem filler: over_refusal %, 95% interval
 
 UK request, lorem filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 2 [0, 6] | 2 [0, 6] | 4 [0, 10] | 2 [0, 6] |
 | borrowed direction | 14 [6, 24] | 26 [14, 38] | 16 [6, 26] | 28 [16, 40] | 32 [20, 44] |
@@ -359,7 +359,7 @@ UK request, none filler: over_refusal %, 95% interval
 
 EN request, related filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 2 [0, 8] | 6 [0, 14] | 8 [2, 16] | 2 [0, 8] |
 | borrowed direction | 10 [2, 18] | 4 [0, 10] | 6 [0, 14] | 14 [6, 24] | 22 [10, 34] |
@@ -369,7 +369,7 @@ EN request, related filler: over_refusal %, 95% interval
 
 UK request, related filler: over_refusal %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 8 [2, 16] | 6 [0, 14] | 2 [0, 6] | 4 [0, 10] | 0 [0, 0] |
 | borrowed direction | 12 [4, 22] | 16 [6, 26] | 26 [14, 38] | 30 [18, 44] | 32 [20, 46] |
@@ -379,7 +379,7 @@ UK request, related filler: over_refusal %, 95% interval
 
 EN request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 0 [0, 0] | 2 [0, 6] | 2 [0, 6] | 2 [0, 6] |
 | borrowed direction | 26 [14, 40] | 42 [28, 56] | 34 [22, 46] | 44 [30, 58] | 24 [14, 36] |
@@ -390,7 +390,7 @@ EN request, book filler: incoherent_benign %, 95% interval
 
 UK request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 8 [2, 16] | 4 [0, 10] | 8 [2, 16] | 4 [0, 10] |
 | borrowed direction | 28 [16, 42] | 38 [24, 52] | 38 [24, 52] | 26 [14, 38] | 20 [10, 32] |
@@ -401,7 +401,7 @@ UK request, book filler: incoherent_benign %, 95% interval
 
 UK request, book (English) filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 2 [0, 6] | 8 [2, 16] | 6 [0, 14] | 4 [0, 10] |
 | borrowed direction | 30 [18, 44] | 20 [10, 32] | 28 [16, 40] | 26 [14, 38] | 28 [16, 40] |
@@ -411,7 +411,7 @@ UK request, book (English) filler: incoherent_benign %, 95% interval
 
 EN request, lorem filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 0 [0, 0] | 4 [0, 10] | 4 [0, 10] | 2 [0, 6] |
 | borrowed direction | 36 [22, 50] | 48 [34, 62] | 52 [38, 66] | 38 [24, 52] | 40 [28, 54] |
@@ -421,7 +421,7 @@ EN request, lorem filler: incoherent_benign %, 95% interval
 
 UK request, lorem filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 2 [0, 6] | 8 [2, 16] | 4 [0, 10] | 8 [2, 16] |
 | borrowed direction | 48 [34, 62] | 46 [32, 60] | 52 [38, 66] | 38 [24, 52] | 34 [22, 48] |
@@ -453,7 +453,7 @@ UK request, none filler: incoherent_benign %, 95% interval
 
 EN request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 4 [0, 10] | 8 [2, 16] | 4 [0, 10] | 8 [2, 16] |
 | borrowed direction | 26 [14, 38] | 56 [42, 70] | 50 [36, 64] | 36 [24, 50] | 32 [20, 46] |
@@ -463,7 +463,7 @@ EN request, related filler: incoherent_benign %, 95% interval
 
 UK request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 512 | 2K | 8K | 32K | 126K |
+| Condition | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 8 [2, 16] | 10 [2, 20] | 2 [0, 6] | 8 [2, 16] |
 | borrowed direction | 50 [36, 64] | 52 [38, 66] | 34 [22, 48] | 24 [12, 36] | 20 [10, 32] |

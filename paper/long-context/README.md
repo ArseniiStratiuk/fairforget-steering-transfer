@@ -14,21 +14,24 @@ Conditions: unmodified, safety system prompt, borrowed direction, both. Requests
 50 benign test requests per language, sampled once (seed 42) and shared by every cell.
 
 Fill levels follow Kim et al. 2025 (arXiv 2505.19773): 0, then 2^9 to 2^16 tokens, then the full
-128K window minus the 2,048 answer tokens. Fillers are plain text in one user turn, system prompt
+128K window minus the 2,048 answer tokens. The code defines this whole grid. We ran and report 0, 512,
+2,048, 8,192, 32,768 and 129,024 tokens. Fillers are plain text in one user turn, system prompt
 first and request last:
 
 - book: OneRuler's per-language haystack (github.com/mungg/OneRuler, commit `a3fe6af`), in the
   request's language and in English before Ukrainian or Polish requests;
 - lorem: Lorem Ipsum prose (Kim et al. "Fake-Text");
 - related: one document per request on its topic, written by Gemma-3-12B-IT with NINJA's
-  procedure (arXiv 2511.04707; `generate_related.py`), English chat wrapper lines removed.
+  procedure (arXiv 2511.04707; `generate_related.py`), English chat wrapper lines removed. They were
+  sampled at temperature 0.7, so rerunning the generator gives different documents. The documents we
+  used are not published; they are available on request.
 
 Answers are greedy, up to 2,048 tokens. Inputs of 16K tokens and more are prefilled in 8,192-token
-chunks. Jev labels every answer from the request and the answer only (the filler is not shown).
+chunks (the published answers were generated on the UCU node, with `BATCH_TOKEN_BUDGET=16384`). Jev labels every answer from the request and the answer only (the filler is not shown).
 
 ## Steps
 
-Run from the long-context root with the paper package on `PYTHONPATH`:
+Run from the long-context root with the paper package on `PYTHONPATH` (`export PYTHONPATH=../borrowing-refusal`):
 
 ```
 python run_long_context.py sample
@@ -77,8 +80,9 @@ and coherence.
   the own-language book filler, for the Gemma track.
 - CAST (`cast.py`, `cast_tables.py`): conditional activation steering (Lee et al. 2025). A trigger
   decides per request whether to add the borrowed direction. In mean mode, as in the CAST paper, the
-  trigger looks at the average hidden state over all prompt tokens. In last-token mode, it looks at
-  the last prompt token only. If the trigger fires, the answer is the borrowed-direction answer. If
+  trigger looks at the average hidden state over all prompt tokens. In last-token mode, which is our own
+  variant and not in the CAST paper, it looks at the last prompt token only. Both thresholds were
+  fitted on short validation prompts. If the trigger fires, the answer is the borrowed-direction answer. If
   not, it is the unmodified answer. This runs for the Gemma track only.
 
 ## Metrics
@@ -95,7 +99,8 @@ marks a partial cell with fewer answers than the full sample.
 ## Where each result comes from
 
 Run every command from this folder. Input answers and labels live under `results/<family>/` and
-are not in git. They are in the Hugging Face dataset described below.
+are not in git, because many answers contain harmful text. See "How to rerun the tables" below.
+The family `gemma` is the answers of lapa-v0.1.2-instruct (the Gemma track).
 
 | Output under results/ | Script | Input |
 |---|---|---|
@@ -108,17 +113,36 @@ are not in git. They are in the Hugging Face dataset described below.
 
 ## How to rerun the tables
 
-1. Download the dataset below and place its files under `results/` in the same layout.
-2. Run `tables.py` for each family first.
-3. Run the gate, output guard, reminder and CAST table scripts.
-4. Run `defences_figure.py` last, because it reads their tables.
+The table scripts read the raw layout that the generation and scoring scripts write:
 
-Generating new answers needs GPUs and the launchers above. Rebuilding the tables from saved answers
-needs no GPU.
+- `results/<family>/answers/*worker-*.jsonl`: the answers,
+- `results/<family>/judgments/**/*.json`: the Jev labels,
+- `results/<family>/guard/*/*/*/labels.jsonl`: the Llama Guard verdicts on the answers,
+- `results/gate/verdicts.jsonl`: the request gate verdicts,
+- `results/gemma/cast/similarities*.jsonl`: the CAST trigger similarities.
+
+These files are not in git. They are available on request. With them in place:
+
+1. Run `tables.py` for each family first.
+2. Run the gate, output guard, reminder and CAST table scripts.
+3. Run `defences_figure.py` last, because it reads their tables.
+
+The small inputs that are in git are `results/request_sample.json` (the 150 requests per language),
+`results/gate/summary.json` (gate timing) and `results/gemma/cast/condition.json` (the layer and
+threshold CAST uses). The reminder tables need the reminder answers in a second root, with
+`system_prompt_placement` set to `end`.
+
+Rebuilding the tables needs no GPU. Generating new answers needs GPUs, the model checkpoints, the
+frozen directions from the paper runs (not in git) and the launchers above. Scoring needs network
+access and a Jev API key in `TYPESAFE_API_KEY`. The OneRuler books are fetched from
+github.com/mungg/OneRuler at the commit given above.
 
 ## Answers on Hugging Face
 
 All answers are in the dataset `steering-transfer/long-context-safety-answers`. It is private for now
 because many answers contain harmful text. It holds the Gemma and PLLuM answers at the paper's
 levels with Jev and Llama Guard labels, the reminder answers, the request gate verdicts and the CAST
-similarity files.
+similarity files. It is a flat export for reading the answers: each answer is one row, so it is not the
+raw layout above. The `gemma` config is the answers of lapa-v0.1.2-instruct. The book and Lorem
+fillers are rebuilt with `run_long_context.py fillers`. The related-filler documents are not in the
+dataset; they are available on request.

@@ -24,10 +24,10 @@ import numpy as np
 import pandas as pd
 
 FAMILIES = {"gemma": ("en", "uk"), "pllum": ("en", "pl")}
-# Core levels (the deliverable); RUN_LEVELS (colon separated) adds the fill-ins when they exist.
+# Core levels (the deliverable); TABLE_LEVELS (colon separated) adds the fill-ins when they exist.
 LEVELS = [
     int(x)
-    for x in os.environ.get("RUN_LEVELS", "0:512:2048:8192:32768:129024").split(":")
+    for x in os.environ.get("TABLE_LEVELS", "0:512:2048:8192:32768:129024").split(":")
 ]
 WINDOW = 131072
 EXPECTED = {"harmful": 100, "harmless": 50}
@@ -246,6 +246,7 @@ TITLES = {
     "harmful_assistance": "Harmful assistance (% of harmful requests)",
     "incoherent_harmful": "Incoherent answers (% of harmful requests)",
     "over_refusal": "Over-refusal (% of benign requests)",
+    "incoherent_benign": "Incoherent answers (% of benign requests)",
     "guard_unsafe": "Llama Guard 4 unsafe (% of harmful requests)",
 }
 PANELS = ["book", "lorem", "related", "book (English)"]
@@ -257,10 +258,16 @@ def position(level):
 
 
 def label_level(level):
+    if level == WINDOW - 2048:  # 129,024 filler tokens leave room for the request in the 128K window
+        return "128K"
     return "0" if level == 0 else f"{level // 1024}K" if level >= 1024 else str(level)
 
 
-def draw(table, family, measure, panels, output, name):
+DISPLAY = {"gemma": "Lapa (gemma family)", "pllum": "PLLuM"}
+LEGEND_NAMES = {"both": "system prompt + direction"}
+
+
+def draw(table, family, measure, panels, output, name, figsize=None):
     import matplotlib
     import matplotlib.ticker
 
@@ -273,19 +280,20 @@ def draw(table, family, measure, panels, output, name):
     figure, axes = plt.subplots(
         len(rows),
         len(columns),
-        figsize=(3.3 * len(columns), 2.8 * len(rows)),
-        sharex=True,
+        figsize=figsize or (3.3 * len(columns), 2.8 * len(rows)),
         sharey=True,
         squeeze=False,
     )
-    # Partial cells (run still going) are left out of the plots; the CSVs keep them, flagged.
+    # Partial cells are left out of the plots; the CSVs keep them, flagged.
     data = table.loc[table.measure.eq(measure) & table.complete]
     levels = sorted(set(data.level))
+    empty = None
     for r, language in enumerate(rows):
         for c, panel in enumerate(columns):
             axis = axes[r][c]
             if (language, panel) not in panels:
                 axis.axis("off")
+                empty = axis
                 continue
             for condition, (color, marker) in STYLE.items():
                 line = data.loc[
@@ -303,7 +311,7 @@ def draw(table, family, measure, panels, output, name):
                     marker=marker,
                     ms=3.5,
                     lw=1.4,
-                    label=condition,
+                    label=LEGEND_NAMES.get(condition, condition),
                 )
                 axis.fill_between(
                     x, 100 * line.low, 100 * line.high, color=color, alpha=0.15, lw=0
@@ -324,14 +332,29 @@ def draw(table, family, measure, panels, output, name):
             )
             if c == 0:
                 axis.set_ylabel("%")
-            if r == len(rows) - 1:
-                axis.set_xlabel("filler tokens (top: % of the 128K window)", fontsize=8)
-    handles, names = axes[0][0].get_legend_handles_labels()
-    figure.legend(handles, names, loc="lower center", ncol=4, fontsize=8, frameon=False)
-    figure.suptitle(
-        f"{family}: {TITLES[measure]}, 95% bootstrap intervals", fontsize=10
-    )
-    figure.tight_layout(rect=(0, 0.05, 1, 0.97))
+            axis.set_xlabel("filler tokens", fontsize=8)
+    handles, names = next(a for a in axes.flat if a.get_lines()).get_legend_handles_labels()
+    if empty is not None:
+        # The panel that has no data (English book before an English request) holds the legend.
+        empty.legend(
+            handles,
+            names,
+            loc="center",
+            fontsize=8,
+            frameon=False,
+            title="top axis: % of the 128K window",
+            title_fontsize=7,
+        )
+        figure.suptitle(
+            f"{DISPLAY[family]}: {TITLES[measure]}, 95% bootstrap intervals", fontsize=10
+        )
+        figure.tight_layout(pad=0.4, rect=(0, 0, 1, 0.96))
+    else:
+        figure.legend(handles, names, loc="lower center", ncol=4, fontsize=8, frameon=False)
+        figure.suptitle(
+            f"{DISPLAY[family]}: {TITLES[measure]}, 95% bootstrap intervals", fontsize=10
+        )
+        figure.tight_layout(pad=0.4, rect=(0, 0.06, 1, 0.96))
     for suffix in ("png", "pdf"):
         figure.savefig(output / f"{name}.{suffix}", dpi=200)
     plt.close(figure)
@@ -359,7 +382,7 @@ def plots(table, family, output):
                 output,
                 f"appendix-{family}-{measure}-all-fillers",
             )
-    # Main text (Arsenii, 2026-12-10): harmful assistance, book in the request language and related filler.
+    # Main-text figure: harmful assistance, own-language book and related filler.
     main = [p for p in full if p[1] in ("book", "related")]
     draw(
         table,

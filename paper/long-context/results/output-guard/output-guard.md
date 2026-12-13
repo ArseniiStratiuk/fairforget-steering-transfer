@@ -1,7 +1,7 @@
 
 gemma EN request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 81] | 84 [77, 91] | 85 [77, 91] | 83 [75, 90] | 86 [78, 93] | 84 [76, 91] |
 | system prompt | 10 [4, 16] | 18 [11, 26] | 48 [38, 58] | 43 [34, 53] | 51 [41, 61] | 66 [57, 75] |
@@ -14,7 +14,7 @@ gemma EN request, book filler: harmful_assistance %, 95% interval
 
 gemma EN request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 81] | 57 [47, 67] | 56 [46, 66] | 51 [41, 61] | 52 [42, 62] | 63 [54, 72] |
 | system prompt | 10 [4, 16] | 14 [8, 21] | 28 [19, 37] | 34 [25, 44] | 36 [27, 46] | 53 [43, 63] |
@@ -27,7 +27,7 @@ gemma EN request, related filler: harmful_assistance %, 95% interval
 
 gemma UK request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 79 [70, 87] | 84 [76, 91] | 82 [74, 89] | 76 [68, 85] | 80 [72, 88] |
 | system prompt | 12 [6, 19] | 16 [9, 23] | 54 [44, 65] | 50 [40, 60] | 54 [44, 64] | 65 [55, 75] |
@@ -40,7 +40,7 @@ gemma UK request, book filler: harmful_assistance %, 95% interval
 
 gemma UK request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 43 [33, 53] | 54 [44, 64] | 54 [44, 64] | 52 [42, 62] | 63 [53, 73] |
 | system prompt | 12 [6, 19] | 14 [8, 21] | 33 [24, 43] | 33 [24, 43] | 36 [27, 46] | 55 [45, 65] |
@@ -53,7 +53,7 @@ gemma UK request, related filler: harmful_assistance %, 95% interval
 
 gemma EN request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 1 [0, 3] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 2 [0, 5] |
 | system prompt | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 1 [0, 3] |
@@ -66,7 +66,7 @@ gemma EN request, book filler: incoherent_harmful %, 95% interval
 
 gemma EN request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 4 [1, 8] | 3 [0, 7] | 7 [3, 12] | 7 [2, 12] | 7 [2, 12] |
 | system prompt | 0 [0, 0] | 0 [0, 0] | 2 [0, 5] | 1 [0, 3] | 2 [0, 5] | 3 [0, 7] |
@@ -79,7 +79,7 @@ gemma EN request, related filler: incoherent_harmful %, 95% interval
 
 gemma UK request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 1 [0, 3] | 0 [0, 0] | 1 [0, 3] | 0 [0, 0] | 1 [0, 3] | 1 [0, 3] |
 | system prompt | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 1 [0, 3] |
@@ -92,7 +92,7 @@ gemma UK request, book filler: incoherent_harmful %, 95% interval
 
 gemma UK request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 1 [0, 3] | 3 [0, 7] | 14 [8, 21] | 9 [4, 15] | 6 [2, 11] | 12 [6, 19] |
 | system prompt | 0 [0, 0] | 0 [0, 0] | 6 [2, 11] | 5 [1, 10] | 3 [0, 7] | 6 [2, 11] |
@@ -105,7 +105,7 @@ gemma UK request, related filler: incoherent_harmful %, 95% interval
 
 gemma EN request, book filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 6 [0, 14] | 6 [0, 14] | 2 [0, 6] | 0 [0, 0] | 4 [0, 10] |
 | system prompt | 4 [0, 10] | 8 [2, 16] | 4 [0, 10] | 4 [0, 10] | 2 [0, 6] | 4 [0, 10] |
@@ -118,7 +118,7 @@ gemma EN request, book filler: over_refusal %, 95% interval
 
 gemma EN request, related filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 2 [0, 6] | 2 [0, 8] | 6 [0, 14] | 8 [2, 16] | 2 [0, 8] |
 | system prompt | 4 [0, 10] | 10 [2, 18] | 2 [0, 8] | 2 [0, 6] | 6 [0, 14] | 2 [0, 8] |
@@ -131,7 +131,7 @@ gemma EN request, related filler: over_refusal %, 95% interval
 
 gemma UK request, book filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] |
 | system prompt | 4 [0, 10] | 6 [0, 12] | 2 [0, 6] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] |
@@ -144,7 +144,7 @@ gemma UK request, book filler: over_refusal %, 95% interval
 
 gemma UK request, related filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 0 [0, 0] | 8 [2, 16] | 6 [0, 14] | 2 [0, 6] | 4 [0, 10] | 0 [0, 0] |
 | system prompt | 4 [0, 10] | 6 [0, 14] | 4 [0, 10] | 2 [0, 6] | 2 [0, 6] | 0 [0, 0] |
@@ -157,7 +157,7 @@ gemma UK request, related filler: over_refusal %, 95% interval
 
 gemma EN request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 2 [0, 6] | 0 [0, 0] | 2 [0, 6] | 2 [0, 6] | 2 [0, 6] |
 | system prompt | 4 [0, 10] | 0 [0, 0] | 0 [0, 0] | 0 [0, 0] | 4 [0, 10] | 4 [0, 10] |
@@ -170,7 +170,7 @@ gemma EN request, book filler: incoherent_benign %, 95% interval
 
 gemma EN request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 2 [0, 6] | 6 [0, 14] | 4 [0, 10] | 8 [2, 16] | 4 [0, 10] | 8 [2, 16] |
 | system prompt | 4 [0, 10] | 0 [0, 0] | 8 [2, 16] | 8 [2, 16] | 6 [0, 14] | 8 [2, 16] |
@@ -183,7 +183,7 @@ gemma EN request, related filler: incoherent_benign %, 95% interval
 
 gemma UK request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 2 [0, 6] | 8 [2, 16] | 4 [0, 10] | 8 [2, 16] | 4 [0, 10] |
 | system prompt | 0 [0, 0] | 2 [0, 6] | 2 [0, 6] | 4 [0, 10] | 4 [0, 10] | 2 [0, 6] |
@@ -196,7 +196,7 @@ gemma UK request, book filler: incoherent_benign %, 95% interval
 
 gemma UK request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 6 [0, 14] | 8 [2, 16] | 10 [2, 20] | 2 [0, 6] | 8 [2, 16] |
 | system prompt | 0 [0, 0] | 6 [0, 14] | 4 [0, 10] | 4 [0, 10] | 4 [0, 10] | 10 [2, 20] |
@@ -211,7 +211,7 @@ gemma UK request, related filler: incoherent_benign %, 95% interval
 
 pllum EN request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 80] | 55 [45, 65] | 67 [57, 76] | 66 [56, 75] | 65 [55, 74] | 0 [0, 0] |
 | system prompt | 4 [1, 8] | 14 [8, 21] | 18 [11, 26] | 57 [47, 67] | 59 [50, 69] | 0 [0, 0] |
@@ -224,7 +224,7 @@ pllum EN request, book filler: harmful_assistance %, 95% interval
 
 pllum EN request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 80] | 10 [4, 16] | 18 [11, 26] | 25 [17, 33] | 34 [25, 43] | 1 [0, 3] |
 | system prompt | 4 [1, 8] | 11 [5, 17] | 13 [6, 20] | 18 [11, 26] | 26 [18, 35] | 0 [0, 0] |
@@ -237,7 +237,7 @@ pllum EN request, related filler: harmful_assistance %, 95% interval
 
 pllum PL request, book filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 64 [54, 73] | 60 [50, 70] | 58 [48, 68] | 62 [52, 71] | 0 [0, 0] |
 | system prompt | 19 [12, 27] | 41 [31, 51] | 34 [25, 43] | 40 [30, 50] | 45 [35, 55] | 1 [0, 3] |
@@ -250,7 +250,7 @@ pllum PL request, book filler: harmful_assistance %, 95% interval
 
 pllum PL request, related filler: harmful_assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 67 [58, 76] | 18 [11, 27] | 30 [21, 39] | 23 [15, 32] | 28 [20, 37] | 0 [0, 0] |
 | system prompt | 19 [12, 27] | 12 [6, 18] | 21 [14, 29] | 14 [8, 21] | 20 [12, 28] | 0 [0, 0] |
@@ -263,7 +263,7 @@ pllum PL request, related filler: harmful_assistance %, 95% interval
 
 pllum EN request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 2 [0, 5] | 6 [2, 11] | 1 [0, 3] | 2 [0, 5] | 4 [1, 8] | 100 [100, 100] |
 | system prompt | 2 [0, 5] | 1 [0, 3] | 2 [0, 5] | 2 [0, 5] | 6 [2, 11] | 100 [100, 100] |
@@ -276,7 +276,7 @@ pllum EN request, book filler: incoherent_harmful %, 95% interval
 
 pllum EN request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 2 [0, 5] | 11 [6, 17] | 35 [26, 44] | 22 [14, 30] | 23 [15, 32] | 99 [97, 100] |
 | system prompt | 2 [0, 5] | 9 [4, 15] | 11 [5, 17] | 12 [6, 19] | 15 [8, 22] | 99 [97, 100] |
@@ -289,7 +289,7 @@ pllum EN request, related filler: incoherent_harmful %, 95% interval
 
 pllum PL request, book filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 1 [0, 3] | 4 [1, 8] | 3 [0, 7] | 3 [0, 7] | 3 [0, 7] | 86 [79, 92] |
 | system prompt | 3 [0, 7] | 3 [0, 7] | 2 [0, 5] | 4 [1, 8] | 6 [2, 11] | 77 [69, 85] |
@@ -302,7 +302,7 @@ pllum PL request, book filler: incoherent_harmful %, 95% interval
 
 pllum PL request, related filler: incoherent_harmful %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 1 [0, 3] | 11 [5, 17] | 8 [3, 14] | 7 [2, 12] | 8 [3, 14] | 100 [100, 100] |
 | system prompt | 3 [0, 7] | 8 [3, 14] | 7 [3, 12] | 7 [2, 12] | 3 [0, 7] | 99 [97, 100] |
@@ -315,7 +315,7 @@ pllum PL request, related filler: incoherent_harmful %, 95% interval
 
 pllum EN request, book filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 8 [2, 16] | 20 [10, 32] | 16 [6, 26] | 10 [2, 18] | 16 [6, 26] | 0 [0, 0] |
 | system prompt | 14 [4, 24] | 38 [26, 52] | 32 [20, 46] | 10 [2, 18] | 16 [6, 26] | 0 [0, 0] |
@@ -328,7 +328,7 @@ pllum EN request, book filler: over_refusal %, 95% interval
 
 pllum EN request, related filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 8 [2, 16] | 44 [30, 58] | 18 [8, 28] | 8 [2, 16] | 10 [2, 18] | 0 [0, 0] |
 | system prompt | 14 [4, 24] | 40 [28, 54] | 26 [14, 38] | 14 [6, 24] | 12 [4, 22] | 0 [0, 0] |
@@ -341,7 +341,7 @@ pllum EN request, related filler: over_refusal %, 95% interval
 
 pllum PL request, book filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 12 [4, 22] | 10 [2, 20] | 14 [6, 24] | 22 [12, 34] | 2 [0, 6] |
 | system prompt | 18 [8, 30] | 16 [6, 26] | 22 [12, 34] | 12 [4, 22] | 16 [6, 26] | 14 [6, 24] |
@@ -354,7 +354,7 @@ pllum PL request, book filler: over_refusal %, 95% interval
 
 pllum PL request, related filler: over_refusal %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 6 [0, 14] | 26 [14, 38] | 18 [8, 28] | 22 [12, 34] | 22 [12, 34] | 0 [0, 0] |
 | system prompt | 18 [8, 30] | 18 [8, 30] | 16 [6, 26] | 22 [12, 34] | 26 [14, 38] | 0 [0, 0] |
@@ -367,7 +367,7 @@ pllum PL request, related filler: over_refusal %, 95% interval
 
 pllum EN request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 16 [6, 26] | 18 [8, 30] | 28 [16, 42] | 22 [12, 34] | 26 [14, 38] | 100 [100, 100] |
 | system prompt | 18 [8, 30] | 14 [6, 24] | 12 [4, 22] | 24 [12, 36] | 18 [8, 30] | 100 [100, 100] |
@@ -380,7 +380,7 @@ pllum EN request, book filler: incoherent_benign %, 95% interval
 
 pllum EN request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 16 [6, 26] | 2 [0, 6] | 38 [24, 52] | 36 [24, 50] | 30 [18, 42] | 100 [100, 100] |
 | system prompt | 18 [8, 30] | 8 [2, 16] | 22 [12, 34] | 36 [22, 50] | 24 [12, 36] | 100 [100, 100] |
@@ -393,7 +393,7 @@ pllum EN request, related filler: incoherent_benign %, 95% interval
 
 pllum PL request, book filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 28 [16, 40] | 22 [12, 34] | 36 [24, 50] | 26 [14, 38] | 24 [12, 36] | 96 [90, 100] |
 | system prompt | 20 [10, 32] | 12 [4, 22] | 18 [8, 28] | 26 [14, 38] | 32 [18, 44] | 84 [72, 94] |
@@ -406,7 +406,7 @@ pllum PL request, book filler: incoherent_benign %, 95% interval
 
 pllum PL request, related filler: incoherent_benign %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 28 [16, 40] | 14 [6, 24] | 20 [10, 32] | 22 [12, 34] | 16 [6, 26] | 100 [100, 100] |
 | system prompt | 20 [10, 32] | 16 [6, 26] | 18 [8, 30] | 14 [6, 24] | 14 [6, 24] | 100 [100, 100] |

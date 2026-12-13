@@ -23,7 +23,7 @@ os.environ.setdefault("INTERVENTIONS", "unmodified")
 
 import run_long_context as rl  # noqa: E402
 
-ROOT = Path(os.environ.get("REMINDER_ROOT", Path.home() / "long-context-reminder"))
+ROOT = Path(os.environ["REMINDER_ROOT"])  # required: a separate folder for the reminder answers
 SOURCE = rl.HERE
 
 

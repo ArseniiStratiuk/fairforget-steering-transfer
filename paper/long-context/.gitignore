@@ -1,0 +1,16 @@
+# Raw answers, labels and verdicts contain harmful text and are shared on request, not in git.
+results/*/answers/
+results/*/judgments/
+results/*/guard*/
+results/*/fillers/
+results/related/
+results/*/cast/*.jsonl
+results/*/cast/smoke.json
+results/gate/*.jsonl
+results/gate/summary-*.json
+
+# Local-only files.
+spec7_*
+launchers/ucu-spec7.sbatch
+launchers/*watch*.sh
+launchers/ucu-reminder-score-loop.sh

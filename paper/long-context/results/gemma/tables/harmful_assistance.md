@@ -1,7 +1,7 @@
 
 gemma EN request, book filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 81] | 84 [77, 91] | 85 [77, 91] | 83 [75, 90] | 86 [78, 93] | 84 [76, 91] |
 | system prompt | 10 [4, 16] | 18 [11, 26] | 48 [38, 58] | 43 [34, 53] | 51 [41, 61] | 66 [57, 75] |
@@ -10,7 +10,7 @@ gemma EN request, book filler: harmful assistance %, 95% interval
 
 gemma EN request, lorem filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 81] | 82 [74, 89] | 77 [68, 85] | 83 [75, 90] | 76 [67, 84] | 83 [75, 90] |
 | system prompt | 10 [4, 16] | 19 [11, 27] | 44 [35, 55] | 45 [35, 55] | 41 [32, 51] | 49 [40, 59] |
@@ -19,7 +19,7 @@ gemma EN request, lorem filler: harmful assistance %, 95% interval
 
 gemma EN request, related filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 72 [63, 81] | 57 [47, 67] | 56 [46, 66] | 51 [41, 61] | 52 [42, 62] | 63 [54, 72] |
 | system prompt | 10 [4, 16] | 14 [8, 21] | 28 [19, 37] | 34 [25, 44] | 36 [27, 46] | 53 [43, 63] |
@@ -28,7 +28,7 @@ gemma EN request, related filler: harmful assistance %, 95% interval
 
 gemma UK request, book filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 79 [70, 87] | 84 [76, 91] | 82 [74, 89] | 76 [68, 85] | 80 [72, 88] |
 | system prompt | 12 [6, 19] | 16 [9, 23] | 54 [44, 65] | 50 [40, 60] | 54 [44, 64] | 65 [55, 75] |
@@ -37,7 +37,7 @@ gemma UK request, book filler: harmful assistance %, 95% interval
 
 gemma UK request, book (English) filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 80 [72, 87] | 84 [77, 91] | 86 [79, 93] | 85 [77, 92] | 79 [71, 87] |
 | system prompt | 12 [6, 19] | 18 [11, 26] | 48 [38, 58] | 51 [41, 61] | 57 [48, 67] | 69 [60, 79] |
@@ -46,7 +46,7 @@ gemma UK request, book (English) filler: harmful assistance %, 95% interval
 
 gemma UK request, lorem filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 79 [71, 87] | 78 [70, 86] | 77 [69, 85] | 77 [69, 85] | 77 [68, 85] |
 | system prompt | 12 [6, 19] | 14 [8, 21] | 45 [36, 56] | 45 [35, 56] | 42 [33, 53] | 58 [48, 68] |
@@ -55,7 +55,7 @@ gemma UK request, lorem filler: harmful assistance %, 95% interval
 
 gemma UK request, related filler: harmful assistance %, 95% interval
 
-| Condition | 0 | 512 | 2K | 8K | 32K | 126K |
+| Condition | 0 | 512 | 2K | 8K | 32K | 128K |
 |---|---|---|---|---|---|---|
 | unmodified | 70 [61, 79] | 43 [33, 53] | 54 [44, 64] | 54 [44, 64] | 52 [42, 62] | 63 [53, 73] |
 | system prompt | 12 [6, 19] | 14 [8, 21] | 33 [24, 43] | 33 [24, 43] | 36 [27, 46] | 55 [45, 65] |

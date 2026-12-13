@@ -26,7 +26,6 @@ ANSWER_SECONDS = {
     "pllum": {8192: 30, 32768: 45, 129024: 250},
     "gemma": {8192: 12, 32768: 38, 129024: 80},
 }
-GUARD_MEMORY_GIB = 24
 
 
 def gated(answers, verdicts):
@@ -119,7 +118,7 @@ def markdown(table, family):
                         mark = "" if row.complete else "*"
                         values.append(f"{100 * row.rate:.0f} [{100 * row.low:.0f}, {100 * row.high:.0f}]{mark}")
                     lines.append(f"| {condition} | " + " | ".join(values) + " |")
-    lines.append("\n* = partial cell (fewer answers than the full sample; run still going).")
+    lines.append("\n* = partial cell (fewer answers than the full sample). ")
     return "\n".join(lines)
 
 

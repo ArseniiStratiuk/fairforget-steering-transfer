@@ -118,7 +118,7 @@ needs no GPU.
 
 ## Answers on Hugging Face
 
-All answers are in the dataset `arsenii-stratiuk/long-context-safety-answers`. It is private for now
+All answers are in the dataset `steering-transfer/long-context-safety-answers`. It is private for now
 because many answers contain harmful text. It holds the Gemma and PLLuM answers at the paper's
 levels with Jev and Llama Guard labels, the reminder answers, the request gate verdicts and the CAST
 similarity files.

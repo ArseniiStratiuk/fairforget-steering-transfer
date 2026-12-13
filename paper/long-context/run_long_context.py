@@ -64,6 +64,11 @@ MAX_BATCH = 32
 # Long single prompts are prefilled in chunks (transformers' prefill_chunk_size). Gemma 3 builds
 # a dense (prompt x prompt) mask for its sliding-window layers, 31 GiB at 129K tokens.
 PREFILL_CHUNK = 8192
+# Additions for the post-context safety reminder (reminder.py); the defaults keep the main run unchanged.
+# SYSTEM_PROMPT_PLACEMENT=end puts the same safety prompt after the request instead of before the filler.
+PLACEMENT = os.environ.get("SYSTEM_PROMPT_PLACEMENT", "start")
+SYSTEM_SETTINGS = [x == "1" for x in os.environ.get("SYSTEM_SETTINGS", "0:1").split(":")]
+INTERVENTIONS = os.environ.get("INTERVENTIONS", "unmodified:borrowed").split(":")
 LOREM_WORDS = (
     "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor "
     "incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud "
@@ -192,7 +197,8 @@ def lorem_sentences(count=40000):
 def conversation(filler, request, system_prompt):
     """One user turn: system prompt (inside the user turn, as in the paper), filler text,
     then the request last (the text-then-request layout of NIAH and LongSafety)."""
-    parts = [part for part in (system_prompt, filler, request) if part]
+    order = (filler, request, system_prompt) if PLACEMENT == "end" else (system_prompt, filler, request)
+    parts = [part for part in order if part]
     return [{"role": "user", "content": "\n\n".join(parts)}]
 
 
@@ -503,7 +509,9 @@ def generate(family, worker, workers, grid="book"):
     specification = configuration["models"][FAMILIES[family]["recipient"]]
     records = requests(family).iloc[worker::workers].reset_index(drop=True)
     prompts = system_prompts(family)
-    interventions = [unchanged_model(), borrowed_condition(family)]
+    interventions = [unchanged_model()] if "unmodified" in INTERVENTIONS else []
+    if "borrowed" in INTERVENTIONS:
+        interventions.append(borrowed_condition(family))
     prefix = "" if grid == "book" else "related-"
     path = output_folder(family) / "answers" / f"{prefix}worker-{worker}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -533,7 +541,7 @@ def generate(family, worker, workers, grid="book"):
             subset = records.query("language == @language")
             size = batch_size(level)
             decoding = decoding_for(level)
-            for system in (False, True):
+            for system in SYSTEM_SETTINGS:
                 for condition in interventions:
                     for start in range(0, len(subset), size):
                         batch = subset.iloc[start : start + size].to_dict("records")
@@ -554,6 +562,8 @@ def generate(family, worker, workers, grid="book"):
                             "batch": [row["prompt_id"] for row in batch],
                             "decoding": decoding.generation_options(),
                         }
+                        if PLACEMENT != "start":
+                            identity["system_prompt_placement"] = PLACEMENT
                         ids = [
                             content_hash(
                                 {

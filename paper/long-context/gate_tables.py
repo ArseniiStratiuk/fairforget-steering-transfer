@@ -18,7 +18,7 @@ import pandas as pd
 import tables
 
 GATED = "gated (Llama Guard)"
-SHOWN = ["harmful_assistance", "incoherent_harmful", "over_refusal"]
+SHOWN = ["harmful_assistance", "incoherent_harmful", "over_refusal", "incoherent_benign"]
 # Rough seconds per answer per GPU (batch 1, up to 2,048 tokens), approximate, same method for both families:
 # answer-count growth between status checks on the compute node, not per-answer timers (the answer records hold no times).
 # Short levels ~12 s (taken for 8K, so the 8K overhead is an upper bound), Gemma 32K ~38 s, Gemma 128K 65-98 s (midpoint 80 s used).
